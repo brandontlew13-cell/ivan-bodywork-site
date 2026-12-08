@@ -4,7 +4,7 @@ Drafted Dec 5, 2026. Approved by Brandon Dec 6, 2026.
 
 ## Status, Dec 8, 2026
 
-Ivan answered on Dec 8. His answers are in `content/site.ts` and recorded in Part 3 of `BUILD-PROMPT.md`. Nothing is live, and I haven't committed anything to git.
+Ivan answered on Dec 8. His answers are in `content/site.ts` and recorded in Part 3 of `BUILD-PROMPT.md`. Nothing is live. The repo is on GitHub; Brandon commits and pushes from his Mac.
 
 What his answers changed:
 - Name: IVAN.BODYWORK, for now. It's the wordmark, the page titles and the name search engines get.
@@ -13,14 +13,14 @@ What his answers changed:
 - Phone: (929) 796-5855, text only. The site links it as a text message and never as a call, and leaves it out of the structured data.
 - Booking: by text or Instagram. He has no online booking page. The Book page shows both, then prices, policies and arrival details. The calendar code is still there, switched off.
 - Mobile: two-hour minimum. Two to three hours is his Uber plus a travel fee from $20. Three hours or more is his Uber only. Two or three people can split a booking. He brings everything.
-- Services: he asked for a simple site with a few main categories and no line per technique. The site shows three categories, each with its styles in one quiet line, and one "Also" line. `docs/services-draft.md` is withdrawn.
+- Services: he asked for a simple site with a few main categories and no line per technique. Later on Dec 8 he set the categories himself. The site shows four, each with its styles in one quiet line: therapeutic (Russian classical, deep tissue, cupping, stretching, lymphatic drainage), sports (his three types), relaxation (Swedish, Spanish, hot stone, Lomi Lomi) and facial (his three types). One "Also" line holds anti-cellulite massage, which he hasn't placed. `docs/services-draft.md` is withdrawn.
 - Cancellation: no fee; tell him early.
 - Payment: cash or Zelle, cash preferred.
 - Gift certificates: P5 is built.
 - About: his own text, sent Dec 8, is on the page word for word. The homepage shows its first and third paragraphs. The line I had written is removed. The license block stays, because his text doesn't carry the number. This answers item 22. His text uses "journey" and two lists of three, which the build prompt's copy rules ban; they're left as he wrote them.
 
 Open with Ivan:
-- His OK on the three categories. The grouping is mine; every name in it is his.
+- Anti-cellulite massage: which category it goes in, or whether it comes off. It's the one name from his Dec 5 list that his Dec 8 categories leave out. He also didn't mention facial massage; it stays as the fourth category unless he says otherwise.
 - Mobile: what a mobile booking costs, and what moves the travel fee above $20.
 - Gift certificates: what "the massage experience" on a certificate means, whether a certificate costs the same as the session, whether they expire.
 - Cash App: yes or no.

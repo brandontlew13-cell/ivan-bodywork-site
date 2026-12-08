@@ -87,20 +87,26 @@ export const sessions = [
 
 /**
  * What he offers. Every name is his (messages of Dec 5 and Dec 8, 2026).
- * The three groups are a proposal: on Dec 8 he asked for "a few main massage
- * categories" and no line per technique, without naming the categories.
- * Open: Ivan confirms or changes the groups.
+ * The therapeutic and relaxation groups are his, item for item: on Dec 8 he
+ * said what goes under therapeutic massage and asked for a separate
+ * relaxation massage group. He named sports massage as a category in the same
+ * message. He didn't mention facial massage, so it stays as it was.
  * Open (item 21): confirm cupping before launch.
  */
 export const techniqueGroups = [
   {
     title: "Therapeutic massage",
     styles:
-      "Swedish, deep tissue, Hawaiian Lomi Lomi, Spanish and traditional Russian massage",
+      "Russian classical massage, deep tissue massage, cupping therapy, stretching and lymphatic drainage massage",
   },
   {
     title: "Sports massage",
     styles: "Oil-free myofascial, deep tissue sports and pre-competition massage",
+  },
+  {
+    title: "Relaxation massage",
+    styles:
+      "Swedish massage, Spanish massage, hot stone therapy and Hawaiian Lomi Lomi",
   },
   {
     title: "Facial massage",
@@ -108,9 +114,11 @@ export const techniqueGroups = [
   },
 ] as const;
 
-/** The rest of his list, as one line under the groups. */
-export const alsoOffered =
-  "Also: stretching, hot stone therapy, cupping therapy, anti-cellulite massage and lymphatic drainage massage.";
+/**
+ * The one name from his Dec 5 list that his Dec 8 groups leave out.
+ * Open: Ivan says which group anti-cellulite massage goes in, or that it comes off.
+ */
+export const alsoOffered = "Also: anti-cellulite massage.";
 
 /**
  * Ivan's own About text, sent Dec 8, 2026. It is word for word: change it only
@@ -271,7 +279,7 @@ export const pages = {
     path: "/services/",
     metaTitle: `Massage Services and Prices in Chicago | ${site.name}`,
     metaDescription:
-      "Therapeutic, sports and facial massage in Edgewater, Chicago. 60, 90 or 120 minutes at $120, $170 or $200 for any technique. Mobile by arrangement.",
+      "Therapeutic, sports, relaxation and facial massage in Edgewater, Chicago. 60, 90 or 120 minutes: $120, $170 or $200, any technique. Mobile by arrangement.",
     title: "What I do.",
     lead: home.services.lead,
     sessionsTitle: "Sessions.",
