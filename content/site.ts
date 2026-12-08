@@ -43,11 +43,12 @@ export const site = {
     closes: "22:00",
   },
   /**
-   * The site's address, like "https://example.com", with no slash at the end.
-   * Open: the domain is not chosen yet. While this is null the pages carry no
-   * canonical link or share image, and the sitemap is empty. Set it before launch.
+   * The site's address, with no slash at the end. Brandon bought the domain on
+   * Dec 8, 2026. The bare domain is the address, and www redirects to it at the
+   * host. Set to null, the pages carry no canonical link or share image, and
+   * the sitemap is empty.
    */
-  url: null as string | null,
+  url: "https://ivanbodywork.com" as string | null,
   /** Where every Book button points. */
   bookingPath: "/book/",
   /**

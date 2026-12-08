@@ -6,6 +6,8 @@ Drafted Dec 5, 2026. Approved by Brandon Dec 6, 2026.
 
 Ivan answered on Dec 8. His answers are in `content/site.ts` and recorded in Part 3 of `BUILD-PROMPT.md`. Nothing is live. The repo is on GitHub; Brandon commits and pushes from his Mac.
 
+Domain: ivanbodywork.com, bought by Brandon on Dec 8. `url` in `content/site.ts` is `https://ivanbodywork.com`, which switches on the canonical links, the share image tags, the sitemap entries and the sitemap line in `robots.txt`. The domain doesn't point anywhere yet.
+
 What his answers changed:
 - Name: IVAN.BODYWORK, for now. It's the wordmark, the page titles and the name search engines get.
 - Location: "Edgewater, near Loyola University". No street address anywhere, no map, no Directions link.
@@ -29,7 +31,7 @@ Open with Ivan:
 - Still unanswered from the Dec 5 list: 11, 14, 16, 17, 18, 19, 21, 23, 24, and his email. Item 18 has a date on it: the license expires Dec 31, 2026.
 
 Open with Brandon:
-- Domain (decision 7).
+- The domain's account, for the hand-off notes: the registrar, and whose account and email it sits under.
 - Booking stays by message, or Ivan sets up a Google booking page (decision 8).
 - Hosting: Brandon leans to his own cPanel (Dec 8), not final. If so, the build needs an `.htaccess`, and the visit counter on the Privacy page needs a decision.
 
@@ -37,6 +39,7 @@ Checks on this build, which has interim photos:
 - `npx tsc --noEmit`, `npm run lint` and `npm run build` pass.
 - axe reports zero violations on all nine pages at 390 and 1440 wide.
 - Every page reads with JavaScript off. The header holds the longer name from 320 to 1440 wide.
+- With the domain set, every page but the not-found page carries its canonical link and share image, the sitemap lists eight pages, and `robots.txt` names the sitemap.
 - Lighthouse, mobile, as performance / accessibility / best practices / SEO: Home 99/100/100/100, Services 99/100/100/100, About 99/100/100/100, FAQ 98/100/100/100, Policies 99/100/100/100, Privacy 96/100/100/100, Gift certificates 98/100/100/100, Book 100/100/100/100.
 
 No box in the page list is ticked: every page still has something open above.
@@ -158,7 +161,7 @@ Left out of the seeds on purpose:
 4. Google plan: not sure a free account's single booking page can hold three session lengths. The prompt says to check in Ivan's account before designing the flow, and that's still the right move. Only matters if decision 8 goes to a calendar.
 5. Meta Pixel: only if his ads will point at the site. Default is no Pixel and no cookies.
 6. Where the build runs: connect the repo folder to this chat, or run Phase 2 on from Claude Code inside it. Settled Dec 6: the folder is connected. Builds and checks run in the cloud session, and the source files are written back to the folder.
-7. Domain: still open.
+7. Domain: still open. Settled Dec 8: ivanbodywork.com. The site's address is the bare domain, `https://ivanbodywork.com`, and `www` redirects to it. It's shorter and it matches the name. A host that can't serve a bare domain would change my mind; cPanel and Cloudflare both can.
 8. Booking: the build prompt calls for an embedded Google Calendar booking page. Ivan books by text, Instagram and Facebook, and takes no calls. I built the Book page around messages, because that's how he works today and it needs nothing set up. It costs him the back-and-forth on every booking, and a visitor at midnight can't lock in a time. If he wants clients to pick a time themselves, he sets up the Google page and its link goes into `bookingEmbedUrl`.
 9. The street address: `BUILD-PROMPT.md` records the address from his Instagram bio, twice. He now says he doesn't want it published. Redact both mentions, or keep them and keep the repo private. Settled Dec 8: both mentions are removed, before any commit.
 
