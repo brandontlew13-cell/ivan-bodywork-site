@@ -1,0 +1,493 @@
+// Every fact, price, service, question and link on the site lives in this file.
+// Pages read from it. Change a value here and the site follows.
+//
+// Where the facts come from: Part 3 of BUILD-PROMPT.md, which records Ivan's
+// Instagram bio, his license, and his own messages. "His answers of Dec 8"
+// means the answers he sent on Dec 8, 2026. A line marked "Open" is waiting on
+// Ivan; the status section at the top of docs/plan.md lists what is still open.
+
+export const site = {
+  /**
+   * The wordmark and the business name. His choice for now (answers of Dec 8).
+   * In the copy the person is still "Ivan".
+   */
+  name: "IVAN.BODYWORK",
+  /** From his Instagram bio. */
+  tagline: "Bodywork and massage, Chicago",
+  /** Browser tab and search result title. Keep it at 60 characters or fewer. */
+  title: "IVAN.BODYWORK | Massage Therapist in Edgewater, Chicago",
+  /** Search result description. Keep it at 155 characters or fewer. */
+  description:
+    "Licensed massage therapist in Edgewater, Chicago. Studio sessions of 60, 90 or 120 minutes and mobile sessions by arrangement. By appointment only.",
+  license: {
+    state: "Illinois",
+    title: "Licensed Massage Therapist",
+    /** Illinois law puts this number on every advertisement, so it is on every page. */
+    number: "227.034792",
+  },
+  studio: {
+    neighborhood: "Edgewater",
+    city: "Chicago",
+    /**
+     * How the site says where the studio is. The street address is not
+     * published: his choice (answers of Dec 8). Never add it to this file.
+     */
+    place: "Edgewater, near Loyola University",
+    availability: "By appointment only",
+  },
+  /** His answers of Dec 8: every day, 8 AM to 10 PM, booked in advance. */
+  hours: {
+    label: "Every day, 8 AM to 10 PM",
+    /** The same hours in 24-hour time, for search engines. */
+    opens: "08:00",
+    closes: "22:00",
+  },
+  /**
+   * The site's address, like "https://example.com", with no slash at the end.
+   * Open: the domain is not chosen yet. While this is null the pages carry no
+   * canonical link or share image, and the sitemap is empty. Set it before launch.
+   */
+  url: null as string | null,
+  /** Where every Book button points. */
+  bookingPath: "/book/",
+  /**
+   * He books by message today (answers of Dec 8), so this is null and the Book
+   * page sends people to Text and Instagram. If he sets up a Google Calendar
+   * booking page ("Appointment schedules"), put its link here: the Book page
+   * then shows the calendar. Re-read the Privacy page when that happens.
+   */
+  bookingEmbedUrl: null as string | null,
+  instagram: {
+    handle: "ivan.bodywork",
+    url: "https://www.instagram.com/ivan.bodywork/",
+  },
+  /**
+   * Text only: he doesn't take calls (answers of Dec 8). The site links this
+   * number as a text message and never as a call.
+   * Write it the way it should read, like "(312) 555-0100".
+   */
+  phone: "(929) 796-5855" as string | null,
+  /** His rule and his reason, shown beside the number. */
+  phoneNote:
+    "Text only, please. Calls interrupt my sessions, so I don’t take them.",
+  /** Open: he will add an email later. Once set, the footer shows it. */
+  email: null as string | null,
+  /** The street address is not published, so this stays null: no Directions action and no map. */
+  directionsUrl: null as string | null,
+  /** His answers of Dec 8. Open: whether he also takes Cash App. */
+  payment: "Cash or Zelle. Cash is preferred.",
+};
+
+/** His answers of Dec 8: the price is the same for every technique. */
+export const sessions = [
+  { id: "studio-60", label: "60 minutes", price: 120 },
+  { id: "studio-90", label: "90 minutes", price: 170 },
+  { id: "studio-120", label: "2 hours", price: 200 },
+] as const;
+
+/**
+ * What he offers. Every name is his (messages of Dec 5 and Dec 8, 2026).
+ * The three groups are a proposal: on Dec 8 he asked for "a few main massage
+ * categories" and no line per technique, without naming the categories.
+ * Open: Ivan confirms or changes the groups.
+ * Open (item 21): confirm cupping before launch.
+ */
+export const techniqueGroups = [
+  {
+    title: "Therapeutic massage",
+    styles:
+      "Swedish, deep tissue, Hawaiian Lomi Lomi, Spanish and traditional Russian massage",
+  },
+  {
+    title: "Sports massage",
+    styles: "Oil-free myofascial, deep tissue sports and pre-competition massage",
+  },
+  {
+    title: "Facial massage",
+    styles: "Classic, lifting and oil-free myofascial facial massage",
+  },
+] as const;
+
+/** The rest of his list, as one line under the groups. */
+export const alsoOffered =
+  "Also: stretching, hot stone therapy, cupping therapy, anti-cellulite massage and lymphatic drainage massage.";
+
+export const home = {
+  hero: {
+    /** The title of one of his posts. Shown in capitals. */
+    headline: ["Who am I", "for your body?"],
+    lead: "Massage and bodywork by Ivan, a licensed massage therapist. Studio sessions in Edgewater. Mobile sessions by arrangement.",
+  },
+  facts: [
+    {
+      fact: "Licensed in Illinois",
+      detail: `Massage therapist license ${site.license.number}`,
+    },
+    { fact: "60, 90 or 120 minutes", detail: "$120, $170 or $200" },
+    {
+      fact: "Studio in Edgewater",
+      detail: `${site.hours.label}, by appointment`,
+    },
+    { fact: "Mobile sessions", detail: "Two hours or more, at your place" },
+  ],
+  services: {
+    title: "What I do.",
+    /** His words, from his message of Dec 5, 2026. */
+    lead: "I combine different techniques depending on your preferences and what your body needs.",
+    pricesLabel: "Sessions",
+  },
+  /** `photo` is an id from content/photos.json. `focus` is the part of the photo to keep in view when it is cropped. */
+  work: [
+    { photo: "forearm", caption: "Forearm work", focus: "50% 28%" },
+    { photo: "stretch", caption: "Assisted stretch", focus: "45% 42%" },
+    { photo: "hands", caption: "Hands", focus: "50% 45%" },
+  ] as const,
+  studio: {
+    title: "The studio.",
+    /** His words, from one of his posts. */
+    lead: "A place that feels like a warm hug.",
+    caption: "The studio",
+    /** His answers of Dec 8. */
+    details: [
+      { label: "Where", value: site.studio.place },
+      { label: "Hours", value: site.hours.label },
+      { label: "Booking", value: "In advance, by appointment only" },
+      { label: "Parking", value: "Free on the street" },
+    ],
+  },
+  mobile: {
+    title: "Mobile sessions.",
+    lead: "I can come to you for two hours of massage or more. Here is how it works.",
+    /**
+     * His terms, from his answers of Dec 8. They replace his Dec 5 terms.
+     * "There and back" is from Brandon (Dec 5): two fares, at cost.
+     * Open: what a mobile booking costs, and what moves the travel fee above $20.
+     */
+    terms: [
+      {
+        title: "Two to three hours",
+        text: "You cover my Uber there and back, plus a travel fee that starts at $20.",
+      },
+      {
+        title: "Three hours or more",
+        text: "You cover only my Uber there and back.",
+      },
+      {
+        title: "Share the time",
+        text: "Two or three people can split one booking. Three people can share three hours, one hour each.",
+      },
+    ],
+    bringTitle: "What I bring",
+    bring:
+      "Everything: a professional massage table, clean sheets and linens, towels, massage oils, and the creams and cleansers for facial massage. You only need a suitable space.",
+    arrange: "To set one up, text me or message me on Instagram.",
+  },
+  about: {
+    title: "Who I am.",
+    /** Open (item 22): Ivan decides what else about his background goes here. */
+    paragraphs: [
+      "I’m Ivan, a licensed massage therapist in Chicago.",
+      "I’m truly passionate about massage and get immense joy from learning and working with the body.",
+      `I completed the 600-hour massage therapy program at Estelle Medical Academy in Skokie in 2026, and I hold Illinois license ${site.license.number}.`,
+    ],
+  },
+  questions: {
+    title: "Questions.",
+    items: [
+      {
+        question: "How long is a session, and what does it cost?",
+        answer:
+          "60 minutes is $120. 90 minutes is $170. Two hours is $200. The price is the same for every technique.",
+      },
+      {
+        question: "Where is the studio?",
+        answer:
+          "In Edgewater, on Chicago’s north side, near Loyola University. Sessions are by appointment only.",
+      },
+      {
+        question: "Do you come to me?",
+        answer:
+          "Yes, for two hours of massage or more. For three hours or more you cover only my Uber there and back. For two hours there is also a travel fee that starts at $20.",
+      },
+      {
+        question: "Are you licensed?",
+        answer: `Yes. I’m a Licensed Massage Therapist in Illinois, license ${site.license.number}.`,
+      },
+      {
+        question: "Which technique should I book?",
+        answer:
+          "You don’t have to pick one. I combine different techniques depending on your preferences and what your body needs.",
+      },
+    ],
+  },
+  closing: {
+    /** From his caption of Jan 16, 2026. Shown in capitals. */
+    title: "Invite me.",
+    lead: `Edgewater, Chicago. ${site.hours.label}, by appointment only.`,
+  },
+};
+
+/** The links in the header. */
+export const mainNav = [
+  { href: "/services/", label: "What I do" },
+  { href: "/about/", label: "About" },
+  { href: "/faq/", label: "Questions" },
+  { href: "/gift-certificates/", label: "Gift certificates" },
+];
+
+/** The extra links in the footer and the phone menu. */
+export const footerNav = [
+  { href: "/policies/", label: "Policies" },
+  { href: "/privacy/", label: "Privacy" },
+];
+
+/** Every page on the site. The sitemap is built from this list. */
+export const routes = [
+  "/",
+  "/book/",
+  "/services/",
+  "/about/",
+  "/gift-certificates/",
+  "/faq/",
+  "/policies/",
+  "/privacy/",
+];
+
+/**
+ * The inner pages. `metaTitle` is the browser tab and search result title
+ * (60 characters or fewer). `metaDescription` is the search result text
+ * (155 characters or fewer).
+ */
+export const pages = {
+  services: {
+    path: "/services/",
+    metaTitle: `Massage Services and Prices in Chicago | ${site.name}`,
+    metaDescription:
+      "Therapeutic, sports and facial massage in Edgewater, Chicago. 60, 90 or 120 minutes at $120, $170 or $200 for any technique. Mobile by arrangement.",
+    title: "What I do.",
+    lead: home.services.lead,
+    sessionsTitle: "Sessions.",
+    sessionsNote:
+      "One price for every technique. Every session is by appointment.",
+    techniquesTitle: "Massage.",
+  },
+  about: {
+    path: "/about/",
+    metaTitle: "About Ivan, Licensed Massage Therapist in Chicago",
+    metaDescription: `Ivan is a licensed massage therapist in Chicago, Illinois license ${site.license.number}, trained at Estelle Medical Academy in Skokie. Studio in Edgewater.`,
+    title: "Who I am.",
+    paragraphs: home.about.paragraphs,
+    /**
+     * Written for the site from his caption of Dec 2, 2026. The wording is not
+     * his. Open: Ivan reads it and keeps it, changes it or drops it.
+     */
+    statement: "Strength is the easy part. The work is knowing where to put it.",
+    credentialsTitle: "Training and license.",
+    credentials: [
+      {
+        label: "License",
+        value: `${site.license.state} ${site.license.title}, ${site.license.number}`,
+      },
+      { label: "School", value: "Estelle Medical Academy, Skokie, Illinois" },
+      { label: "Program", value: "Massage therapy, 600 hours, completed in 2026" },
+    ],
+    verify: {
+      text: "The state lists the status of every license it issues.",
+      label: "Check a license at idfpr.illinois.gov",
+      url: "https://idfpr.illinois.gov/",
+    },
+  },
+  gift: {
+    path: "/gift-certificates/",
+    metaTitle: `Massage Gift Certificates in Chicago | ${site.name}`,
+    metaDescription:
+      "Personalized digital gift certificates for a 60, 90 or 120 minute massage with Ivan in Edgewater, Chicago. Pay by Zelle or cash.",
+    title: "Gift certificates.",
+    /** Everything on this page is from his answers of Dec 8. */
+    lead: "A personalized digital gift certificate, made for the person you name.",
+    stepsTitle: "How it works.",
+    steps: [
+      "Tell me who it’s for and how long the session should be.",
+      "Pay by Zelle or cash.",
+      "I prepare the certificate with their name on it and send it by email or text.",
+      "They contact me to schedule their session.",
+    ],
+    /** Open: Ivan confirms a certificate costs the same as the session. */
+    lengthsTitle: "Session lengths.",
+    buy: "To buy one, text me or message me on Instagram.",
+  },
+  faq: {
+    path: "/faq/",
+    metaTitle: `Questions: Sessions, Prices, Mobile Visits | ${site.name}`,
+    metaDescription:
+      "Session lengths and prices, hours, how to book by text, parking, payment and mobile sessions. Answers to read before you book a massage in Chicago.",
+    title: "Questions.",
+    /** The homepage shows the five in home.questions.items; this page adds these. */
+    more: [
+      {
+        question: "When are you available?",
+        answer: `${site.hours.label}. Every session is booked in advance, so there are no walk-ins.`,
+      },
+      {
+        question: "How do I book?",
+        answer: `Text me at ${site.phone} or message me on Instagram, and we’ll set a time. I don’t take calls.`,
+      },
+      {
+        question: "How do I pay?",
+        answer: site.payment,
+      },
+      {
+        question: "What if I need to cancel?",
+        answer:
+          "There is no cancellation fee. If your plans change, tell me as early as you can.",
+      },
+      {
+        question: "What happens when I arrive?",
+        answer:
+          "There is free street parking around the building. Text me when you’re about five minutes away, and I’ll come downstairs and meet you at the entrance.",
+      },
+      {
+        question: "Can two people book a mobile session together?",
+        answer:
+          "Yes. Two or three people can split one booking. Three people can share three hours, one hour each.",
+      },
+      {
+        question: "What do I need for a mobile session?",
+        answer:
+          "Only a suitable space. I bring the massage table, clean sheets and linens, towels, oils and everything else.",
+      },
+      {
+        question: "Do you sell gift certificates?",
+        answer:
+          "Yes. They are digital and personalized. Text me or message me on Instagram to buy one.",
+      },
+      {
+        question: "Is massage a replacement for medical care?",
+        answer:
+          "No. Massage is not medical care. If you have a medical condition, talk to your doctor before you book.",
+      },
+    ],
+  },
+  policies: {
+    path: "/policies/",
+    metaTitle: `Policies | ${site.name}, Massage in Chicago`,
+    metaDescription:
+      "No cancellation fee, professional standards and a health note for every session with Ivan, a licensed massage therapist in Edgewater, Chicago.",
+    title: "Policies.",
+    lead: "What you can expect from me, and what I ask of you.",
+    /** Open (item 23): Ivan confirms this wording. */
+    sections: [
+      {
+        title: "Professional standards",
+        items: [
+          "Sessions are therapeutic only.",
+          "You are draped during the session.",
+          "I end any session for inappropriate conduct, and that session is charged in full.",
+        ],
+      },
+      {
+        title: "Your health",
+        items: [
+          "Massage is not medical care.",
+          "If you have a medical condition, talk to your doctor before you book.",
+        ],
+      },
+    ],
+    /**
+     * His answers of Dec 8: no fee for now, and he appreciates notice.
+     * Null hides the section. He gave no late-arrival or no-show terms.
+     */
+    cancellation: {
+      title: "If your plans change",
+      items: [
+        "There is no cancellation fee.",
+        "Tell me as early as you can.",
+      ],
+    } as { title: string; items: string[] } | null,
+  },
+  privacy: {
+    path: "/privacy/",
+    metaTitle: `Privacy | ${site.name}, Massage in Chicago`,
+    metaDescription:
+      "What this site collects (nothing you type), how visits are counted without cookies, and what happens to the messages you send to book.",
+    title: "Privacy.",
+    lead: "This site is built to collect as little as possible.",
+    /**
+     * Written for the site as it launches: Cloudflare Web Analytics on, booking
+     * by text and Instagram, no Meta Pixel. Re-read it if any of those change.
+     */
+    sections: [
+      {
+        title: "What this site collects",
+        items: [
+          "Nothing you type. There are no forms and no accounts here.",
+          "The site sets no cookies.",
+        ],
+      },
+      {
+        title: "How visits are counted",
+        items: [
+          "Visits are counted with Cloudflare Web Analytics. It uses no cookies and does not follow you to other sites.",
+        ],
+      },
+      {
+        title: "Booking and messages",
+        items: [
+          "You book by text message or on Instagram. This site never sees those messages.",
+          "I use what you send me to reply and to manage your appointment. Nothing else.",
+        ],
+      },
+    ],
+  },
+  book: {
+    path: "/book/",
+    metaTitle: `Book a Massage in Edgewater, Chicago | ${site.name}`,
+    metaDescription:
+      "Book a 60, 90 or 120 minute massage with Ivan in Edgewater, Chicago. Text or message to set a time. Every day, 8 AM to 10 PM, by appointment only.",
+    title: "Book a session.",
+    /** How he books today (answers of Dec 8). Shown while there is no calendar link. */
+    byMessage:
+      "To book, text me or message me on Instagram, and we’ll set a time.",
+    /** Shown above the calendar once bookingEmbedUrl is set. */
+    lead: "Pick a length, then pick a time.",
+    calendarTitle: "Ivan’s booking calendar",
+    fallback: "Calendar not loading? Open it in a new tab.",
+    paymentLabel: "Payment",
+    beforeTitle: "Before you book.",
+    policiesLink: "Read the full policies",
+    /**
+     * His answers of Dec 8. Null hides the section.
+     * Open: how a client gets the address, since the site doesn't show it.
+     */
+    after: {
+      title: "When you arrive.",
+      items: [
+        "There is free street parking around the building, and a spot is usually easy to find.",
+        "Text me when you’re about five minutes away.",
+        "I’ll come downstairs and meet you at the building entrance.",
+      ],
+    } as { title: string; items: string[] } | null,
+  },
+  notFound: {
+    metaTitle: `Page Not Found | ${site.name}`,
+    title: "Nothing here.",
+    text: "This page doesn’t exist. These do.",
+  },
+};
+
+export const labels = {
+  book: "Book a session",
+  instagram: "Instagram",
+  text: "Text",
+  textOnly: "Text only, no calls",
+  email: "Email",
+  directions: "Directions",
+  skip: "Skip to main content",
+  menu: "Menu",
+  home: "Home",
+  allServices: "All services and prices",
+  moreAbout: "More about me",
+  allQuestions: "All questions",
+  shareImageAlt:
+    "Ivan works on a client on a massage table by the lake in Chicago.",
+};

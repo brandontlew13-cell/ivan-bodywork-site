@@ -1,0 +1,43 @@
+{
+  "note": "Interim files: compressed copies sent over chat on Dec 5, 2026. Replace each file in assets/raw with Ivan's original under the same name, then re-check the crops. A crop is given as fractions of the source image.",
+  "widths": [480, 768, 1080, 1440],
+  "share": {
+    "file": "lakefront.jpg",
+    "crop": { "left": 0, "top": 0.4375, "width": 1, "height": 0.4195 }
+  },
+  "photos": [
+    {
+      "id": "lakefront",
+      "file": "lakefront.jpg",
+      "alt": "Ivan works on a client's neck on a massage table by the lake, with the Chicago skyline behind them."
+    },
+    {
+      "id": "studio",
+      "file": "studio.jpg",
+      "alt": "A massage table in a dark room lit by one orange light bar, with a record player beside it."
+    },
+    {
+      "id": "hands",
+      "file": "hands.jpg",
+      "alt": "Ivan's fingers pressing into a client's open palm."
+    },
+    {
+      "id": "forearm",
+      "file": "forearm.jpg",
+      "crop": { "left": 0.2147, "top": 0, "width": 0.5707, "height": 1 },
+      "alt": "Ivan uses his forearm on a client's upper back."
+    },
+    {
+      "id": "stretch",
+      "file": "stretch.jpg",
+      "crop": { "left": 0, "top": 0, "width": 1, "height": 0.972 },
+      "alt": "Ivan stretches a client's leg on the massage table."
+    },
+    {
+      "id": "portrait",
+      "file": "portrait.jpg",
+      "crop": { "left": 0.1625, "top": 0.0314, "width": 0.6, "height": 0.63 },
+      "alt": "Ivan in a black tank top, outdoors on the beach."
+    }
+  ]
+}

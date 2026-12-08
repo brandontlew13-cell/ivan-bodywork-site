@@ -1,0 +1,208 @@
+# Page plan: Ivan Bodywork site
+
+Drafted Dec 5, 2026. Approved by Brandon Dec 6, 2026.
+
+## Status, Dec 8, 2026
+
+Ivan answered on Dec 8. His answers are in `content/site.ts` and recorded in Part 3 of `BUILD-PROMPT.md`. Nothing is live, and I haven't committed anything to git.
+
+What his answers changed:
+- Name: IVAN.BODYWORK, for now. It's the wordmark, the page titles and the name search engines get.
+- Location: "Edgewater, near Loyola University". No street address anywhere, no map, no Directions link.
+- Hours: every day, 8 AM to 10 PM, booked in advance.
+- Phone: (929) 796-5855, text only. The site links it as a text message and never as a call, and leaves it out of the structured data.
+- Booking: by text or Instagram. He has no online booking page. The Book page shows both, then prices, policies and arrival details. The calendar code is still there, switched off.
+- Mobile: two-hour minimum. Two to three hours is his Uber plus a travel fee from $20. Three hours or more is his Uber only. Two or three people can split a booking. He brings everything.
+- Services: he asked for a simple site with a few main categories and no line per technique. The site shows three categories, each with its styles in one quiet line, and one "Also" line. `docs/services-draft.md` is withdrawn.
+- Cancellation: no fee; tell him early.
+- Payment: cash or Zelle, cash preferred.
+- Gift certificates: P5 is built.
+
+Open with Ivan:
+- His OK on the three categories. The grouping is mine; every name in it is his.
+- Mobile: what a mobile booking costs, and what moves the travel fee above $20.
+- Gift certificates: what "the massage experience" on a certificate means, whether a certificate costs the same as the session, whether they expire.
+- Cash App: yes or no.
+- His Facebook page link, since he books there too.
+- How a client gets the address once an appointment is set.
+- His own words on the experience and his approach, which he wants the site to lead with. This is item 22.
+- Still unanswered from the Dec 5 list: 11, 14, 16, 17, 18, 19, 21, 23, 24, and his email. Item 18 has a date on it: the license expires Dec 31, 2026.
+
+Open with Brandon:
+- Domain (decision 7).
+- Booking stays by message, or Ivan sets up a Google booking page (decision 8).
+- Hosting: Brandon leans to his own cPanel (Dec 8), not final. If so, the build needs an `.htaccess`, and the visit counter on the Privacy page needs a decision.
+
+Checks on this build, which has interim photos:
+- `npx tsc --noEmit`, `npm run lint` and `npm run build` pass.
+- axe reports zero violations on all nine pages at 390 and 1440 wide.
+- Every page reads with JavaScript off. The header holds the longer name from 320 to 1440 wide.
+- Lighthouse, mobile, as performance / accessibility / best practices / SEO: Home 99/100/100/100, Services 99/100/100/100, About 99/100/100/100, FAQ 98/100/100/100, Policies 99/100/100/100, Privacy 96/100/100/100, Gift certificates 98/100/100/100, Book 100/100/100/100.
+
+No box in the page list is ticked: every page still has something open above.
+
+## Status, Dec 6, 2026 (earlier)
+
+You approved the plan and the homepage. Ivan's answers aren't in, so Phase 3 is built as far as it goes without them. Nothing is live, and I haven't committed anything to git.
+
+A box in the page list gets ticked when the page is built and nothing on it is still open. None is ticked yet.
+
+Built:
+- P1 Home. Open: 1, 2, 4, 16, 19. Reviews (17) and perks (11) aren't started.
+- P2 Book. Until the booking link is in (13) it says to message him on Instagram. The calendar, the cancellation terms (9) and the after-booking details (2, 15) each appear when their value is filled in `content/site.ts`. Hours (3) and payment (12) have no place on the page yet.
+- P3 Services. Technique names and the three prices. The one-line descriptions are drafts in `docs/services-draft.md`, not on the site. Open: 7, 8, 21, then 5, 6 and 20 for mobile and 11 for perks.
+- P4 About. Open: 22, 1, 16.
+- P6 FAQ. Nine questions, from facts already confirmed. More follow from 3, 5, 6, 8, 9, 12 and 15.
+- P7 Policies. Standards and the health note. Open: 9, 23.
+- P8 Privacy. Written for a site with no Meta Pixel. Open: 14.
+- The not-found page, `sitemap.xml` and `robots.txt`.
+
+Not built:
+- P5 Gift certificates. Nothing to put on it until 10.
+
+Waiting on the domain (decision 7): canonical links, the share image tags, the sitemap entries and the sitemap line in `robots.txt`. They're wired, and they switch on when `url` is set in `content/site.ts`.
+
+Tested with stand-in values, which were then taken out: the domain, the calendar embed, cancellation terms, after-booking details, phone and email in the footer, Text and Directions in the phone bar.
+
+Checks on this build, which has interim photos and no calendar embed:
+- `npx tsc --noEmit`, `npm run lint` and `npm run build` pass.
+- axe reports zero violations on all eight pages at 390 and 1440 wide.
+- Every page reads with JavaScript off. The booking page and the phone menu work by keyboard.
+- Lighthouse, mobile, as performance / accessibility / best practices / SEO: Home 98/100/100/100, Services 96/100/100/100, About 99/100/100/100, FAQ 99/100/100/100, Policies 99/100/100/100, Privacy 96/100/100/100, Book 99/100/100/100.
+- Phase 4 runs all of it again on the final photos and the real calendar.
+
+Ivan hasn't read any page. Before launch he reads all of them. One line to point out to him: "Strength is the easy part. The work is knowing where to put it." on About is my wording, drawn from his Dec 2 caption. It isn't a quote.
+
+## The reading I took
+
+Keyword Planner has not run. You said to ignore ads for now, and the built-in browser was signed out of Google. So no term has a measured volume.
+
+The prompt's gate is "a page exists only for a term that has volume and a real offering behind it." With no volumes, that leaves the core pages and one Services page. Every per-service page and the mobile page wait. The 131 seeds are ready in `docs/keywords/seeds.txt` for whenever you run it.
+
+Item numbers below point to the ask list at the bottom of this file.
+
+## Pages
+
+- [ ] P1 `/` Home
+  - Term: none measured. Candidates: "massage therapist chicago", "massage edgewater chicago".
+  - Behind it: licensed massage therapist (IL 227.034792), studio in Edgewater, 60/90/120 minutes at $120/$170/$200, mobile sessions on his terms.
+  - Purpose: say who he is and what he does in one screen, and get a visitor to Book in one tap.
+  - Needs from Ivan: 1 (name), 2 (address call), 4 (phone and email), 16 (original files), 19 (client OKs). Reviews (17) and perks (11) add sections later.
+
+- [ ] P2 `/book/` Book
+  - Term: none. People arrive here from every other page.
+  - Behind it: his Google Calendar booking page, embedded, with a plain link as fallback.
+  - Purpose: policies first, then pick a time, then what happens next (address, what to wear, when to arrive).
+  - Needs from Ivan: 3 (hours), 9 (cancellation), 12 (payment and deposit), 13 (how he books today), 15 (arrival details), 2 (address). Also his Google account with the booking page set up, which is a step he does himself.
+
+- [ ] P3 `/services/` Services
+  - Term: none measured. Candidates: "deep tissue massage chicago", "sports massage chicago", "lymphatic drainage massage chicago".
+  - Behind it: his own list of 13 techniques, and "I combine different techniques depending on your preferences and what your body needs."
+  - Purpose: one line per technique, session lengths and prices, how he combines them. Mobile sessions and perks are sections here, not pages.
+  - Needs from Ivan: 7 (the three sports and three facial types), 8 (prices per service), 21 (cupping), 5, 6 and 20 (mobile), 11 (perks), and his corrections to the one-line drafts I'll write.
+
+- [ ] P4 `/about/` About
+  - Term: none.
+  - Behind it: Estelle Medical Academy in Skokie, 600 hours, 2026; Illinois license; his earlier work as he describes it.
+  - Purpose: the person behind the hands. One portrait, a few sentences, the license number.
+  - Needs from Ivan: 22 (background, what to name, what to leave out), 1 (name), 16 (the original of the beach portrait).
+
+- [ ] P5 `/gift-certificates/` Gift certificates
+  - Term: none measured. Candidate: "massage gift certificate chicago".
+  - Behind it: he offers them (his post). How he sells them is open.
+  - Purpose: explain them and send the visitor to however he sells them today. No online sales unless you approve a payment provider.
+  - Needs from Ivan: 10 (how he sells them), 12 (how people pay).
+
+- [ ] P6 `/faq/` FAQ
+  - Term: none.
+  - Behind it: the questions his booking, mobile and payment terms raise.
+  - Purpose: answer them once, in his voice. FAQPage markup only for questions visible on the page.
+  - Needs from Ivan: 3, 5, 6, 8, 9, 12, 15. No new asks; it reuses the answers above.
+
+- [ ] P7 `/policies/` Policies
+  - Term: none.
+  - Behind it: cancellation and late arrival, professional standards, the health note.
+  - Purpose: the terms a client agrees to by booking. Shown on Book before the calendar.
+  - Needs from Ivan: 9 (cancellation terms), 23 (OK on the standards wording).
+
+- [ ] P8 `/privacy/` Privacy
+  - Term: none.
+  - Behind it: the site collects nothing itself. Analytics are cookie-free. Google handles booking data.
+  - Purpose: say that plainly.
+  - Needs from Ivan: 14 (where his Meta ads point). If they'll point at the site and you want a Meta Pixel, this page and the analytics choice both change.
+
+Contact is not a page. Phone, email and Instagram sit in the footer, in the closing section and in the phone bottom bar.
+
+## Held until volumes exist
+
+- One page per service: sports, deep tissue, lymphatic drainage, cupping, Lomi Lomi, Russian massage, assisted stretching and the rest. Each needs volume and a session he really offers.
+- A mobile sessions page. Until then mobile lives on Services, Book and FAQ.
+
+## Terms cut, and why
+
+Nothing is cut on volume yet, because nothing is measured.
+
+Left out of the seeds on purpose:
+- couples massage: he works alone, so two people means one session after the other
+- hotel, in-room and outcall terms: they read as something other than therapeutic work
+- "best" and "cheap": claims the site can't back up
+- suburb names: he has no stated area beyond "anywhere"
+- condition terms like sciatica or back pain: medical claims
+- every neighborhood crossed with every technique: that's a doorway-page pattern
+
+## Decisions waiting on you
+
+1. Keyword Planner: sign the built-in browser in to Google Ads and I run it, or leave it skipped. I'd run it before Phase 3, since it decides the per-service pages. Skipping costs nothing until then.
+2. Address: if the studio is his home, show "Edgewater" and send the address after booking. That costs the map embed. His bio already shows the street address, so he may not mind. Settled Dec 8: Ivan doesn't want the full address published. The site says "Edgewater, near Loyola University".
+3. Mobile booking: text to arrange, with the calendar embed kept for studio sessions. A 3-hour booking for two people at a client's address isn't a calendar slot. It costs Ivan one manual step per mobile booking. A paid Google plan with a second schedule would change my mind. Settled Dec 8: all booking is by message.
+4. Google plan: not sure a free account's single booking page can hold three session lengths. The prompt says to check in Ivan's account before designing the flow, and that's still the right move. Only matters if decision 8 goes to a calendar.
+5. Meta Pixel: only if his ads will point at the site. Default is no Pixel and no cookies.
+6. Where the build runs: connect the repo folder to this chat, or run Phase 2 on from Claude Code inside it. Settled Dec 6: the folder is connected. Builds and checks run in the cloud session, and the source files are written back to the folder.
+7. Domain: still open.
+8. Booking: the build prompt calls for an embedded Google Calendar booking page. Ivan books by text, Instagram and Facebook, and takes no calls. I built the Book page around messages, because that's how he works today and it needs nothing set up. It costs him the back-and-forth on every booking, and a visitor at midnight can't lock in a time. If he wants clients to pick a time themselves, he sets up the Google page and its link goes into `bookingEmbedUrl`.
+9. The street address: `BUILD-PROMPT.md` records the address from his Instagram bio, twice. He now says he doesn't want it published. Redact both mentions, or keep them and keep the repo private. Settled Dec 8: both mentions are removed, before any commit.
+
+## What blocks what
+
+- Phase 2, the homepage: items 1, 2, 4 and 16, plus the repo folder. Built Dec 6 without them, on the facts already confirmed. Those four still change what it shows.
+- Phase 3, the other pages: everything else on the list, plus Ivan's Google booking page. Built Dec 6 as far as it goes; see Status.
+- Before launch: item 18 (license renewed past 12/31/2026), and a re-read of sections 30 and 50 of the Massage Therapy Practice Act as amended by Public Act 104-0796. The Act itself now runs to January 1, 2032.
+
+## Ask list sent to Ivan, Dec 5, 2026
+
+Ask
+1. Name on the site, and whether there's a registered business
+2. Studio address: full address, or neighborhood with the address sent after booking
+3. Days and hours
+4. Phone (texts?) and email for the site
+5. Mobile: the charge for travel time, and when it applies
+6. Mobile: what he brings, what the client has ready
+7. Which three sports massage types, which three facial types
+8. Whether every service is $120/$170/$200
+9. Cancellation, late arrival, no-shows
+10. Gift certificates: how he sells them
+11. Client perks: how many minutes, any others
+12. How clients pay, any deposit
+13. How people book today; Google Business Profile or domain
+14. Where his Meta ads send people
+15. Arrival details: buzzer, parking, what to wear, how early
+
+Send
+16. Original files of the keeper photos and clips
+17. Three to six reviews, word for word, with each client's OK and first name plus last initial
+
+Confirm
+18. License renewed before Dec 31, with the new expiry
+19. Every client pictured agreed to be on a website
+20. Mobile terms: 3 hours minimum or two people, both Uber fares at cost, travels anywhere
+21. Cupping is covered under his Illinois license
+22. Background for About: what to name, what to leave out, how long he has practiced
+23. Policies wording: therapeutic only, draped, session ends for inappropriate conduct and is charged in full
+24. License number in his Instagram bio and on his ads
+
+Answered Dec 8: 1 (the name; not whether a business is registered), 2, 3, 4 (phone; email comes later), 5, 6, 7, 8, 9 (cancellation; nothing on late arrival or no-shows), 10, 12, 13 (how he books; not Google Business Profile or domain), 15 (parking and arrival), 20.
+
+Next to send
+25. Withdrawn Dec 8. Ivan doesn't want a line per technique.
+26. Every page, for him to read before launch
+27. The follow-up questions under "Open with Ivan" in the status section

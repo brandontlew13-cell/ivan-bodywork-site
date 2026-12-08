@@ -1,0 +1,170 @@
+{
+  "lakefront": {
+    "alt": "Ivan works on a client's neck on a massage table by the lake, with the Chicago skyline behind them.",
+    "width": 1024,
+    "height": 1280,
+    "fallback": "/img/lakefront-1024.jpg",
+    "variants": [
+      {
+        "width": 480,
+        "height": 600,
+        "avif": "/img/lakefront-480.avif",
+        "webp": "/img/lakefront-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 960,
+        "avif": "/img/lakefront-768.avif",
+        "webp": "/img/lakefront-768.webp"
+      },
+      {
+        "width": 1024,
+        "height": 1280,
+        "avif": "/img/lakefront-1024.avif",
+        "webp": "/img/lakefront-1024.webp"
+      }
+    ]
+  },
+  "studio": {
+    "alt": "A massage table in a dark room lit by one orange light bar, with a record player beside it.",
+    "width": 1440,
+    "height": 1920,
+    "fallback": "/img/studio-1080.jpg",
+    "variants": [
+      {
+        "width": 480,
+        "height": 640,
+        "avif": "/img/studio-480.avif",
+        "webp": "/img/studio-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "avif": "/img/studio-768.avif",
+        "webp": "/img/studio-768.webp"
+      },
+      {
+        "width": 1080,
+        "height": 1440,
+        "avif": "/img/studio-1080.avif",
+        "webp": "/img/studio-1080.webp"
+      },
+      {
+        "width": 1440,
+        "height": 1920,
+        "avif": "/img/studio-1440.avif",
+        "webp": "/img/studio-1440.webp"
+      }
+    ]
+  },
+  "hands": {
+    "alt": "Ivan's fingers pressing into a client's open palm.",
+    "width": 853,
+    "height": 1280,
+    "fallback": "/img/hands-853.jpg",
+    "variants": [
+      {
+        "width": 480,
+        "height": 720,
+        "avif": "/img/hands-480.avif",
+        "webp": "/img/hands-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 1152,
+        "avif": "/img/hands-768.avif",
+        "webp": "/img/hands-768.webp"
+      },
+      {
+        "width": 853,
+        "height": 1280,
+        "avif": "/img/hands-853.avif",
+        "webp": "/img/hands-853.webp"
+      }
+    ]
+  },
+  "forearm": {
+    "alt": "Ivan uses his forearm on a client's upper back.",
+    "width": 1440,
+    "height": 2523,
+    "fallback": "/img/forearm-1080.jpg",
+    "variants": [
+      {
+        "width": 480,
+        "height": 841,
+        "avif": "/img/forearm-480.avif",
+        "webp": "/img/forearm-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 1346,
+        "avif": "/img/forearm-768.avif",
+        "webp": "/img/forearm-768.webp"
+      },
+      {
+        "width": 1080,
+        "height": 1893,
+        "avif": "/img/forearm-1080.avif",
+        "webp": "/img/forearm-1080.webp"
+      },
+      {
+        "width": 1440,
+        "height": 2523,
+        "avif": "/img/forearm-1440.avif",
+        "webp": "/img/forearm-1440.webp"
+      }
+    ]
+  },
+  "stretch": {
+    "alt": "Ivan stretches a client's leg on the massage table.",
+    "width": 1206,
+    "height": 1897,
+    "fallback": "/img/stretch-1080.jpg",
+    "variants": [
+      {
+        "width": 480,
+        "height": 755,
+        "avif": "/img/stretch-480.avif",
+        "webp": "/img/stretch-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 1208,
+        "avif": "/img/stretch-768.avif",
+        "webp": "/img/stretch-768.webp"
+      },
+      {
+        "width": 1080,
+        "height": 1699,
+        "avif": "/img/stretch-1080.avif",
+        "webp": "/img/stretch-1080.webp"
+      },
+      {
+        "width": 1206,
+        "height": 1897,
+        "avif": "/img/stretch-1206.avif",
+        "webp": "/img/stretch-1206.webp"
+      }
+    ]
+  },
+  "portrait": {
+    "alt": "Ivan in a black tank top, outdoors on the beach.",
+    "width": 554,
+    "height": 801,
+    "fallback": "/img/portrait-554.jpg",
+    "variants": [
+      {
+        "width": 480,
+        "height": 694,
+        "avif": "/img/portrait-480.avif",
+        "webp": "/img/portrait-480.webp"
+      },
+      {
+        "width": 554,
+        "height": 801,
+        "avif": "/img/portrait-554.avif",
+        "webp": "/img/portrait-554.webp"
+      }
+    ]
+  }
+}
