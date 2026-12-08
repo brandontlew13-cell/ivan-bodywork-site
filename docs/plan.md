@@ -17,6 +17,7 @@ What his answers changed:
 - Cancellation: no fee; tell him early.
 - Payment: cash or Zelle, cash preferred.
 - Gift certificates: P5 is built.
+- About: his own text, sent Dec 8, is on the page word for word. The homepage shows its first and third paragraphs. The line I had written is removed. The license block stays, because his text doesn't carry the number. This answers item 22. His text uses "journey" and two lists of three, which the build prompt's copy rules ban; they're left as he wrote them.
 
 Open with Ivan:
 - His OK on the three categories. The grouping is mine; every name in it is his.
@@ -25,7 +26,6 @@ Open with Ivan:
 - Cash App: yes or no.
 - His Facebook page link, since he books there too.
 - How a client gets the address once an appointment is set.
-- His own words on the experience and his approach, which he wants the site to lead with. This is item 22.
 - Still unanswered from the Dec 5 list: 11, 14, 16, 17, 18, 19, 21, 23, 24, and his email. Item 18 has a date on it: the license expires Dec 31, 2026.
 
 Open with Brandon:
@@ -71,7 +71,7 @@ Checks on this build, which has interim photos and no calendar embed:
 - Lighthouse, mobile, as performance / accessibility / best practices / SEO: Home 98/100/100/100, Services 96/100/100/100, About 99/100/100/100, FAQ 99/100/100/100, Policies 99/100/100/100, Privacy 96/100/100/100, Book 99/100/100/100.
 - Phase 4 runs all of it again on the final photos and the real calendar.
 
-Ivan hasn't read any page. Before launch he reads all of them. One line to point out to him: "Strength is the easy part. The work is knowing where to put it." on About is my wording, drawn from his Dec 2 caption. It isn't a quote.
+Ivan hasn't read any page. Before launch he reads all of them. (The line "Strength is the easy part. The work is knowing where to put it." was my wording and came off the About page on Dec 8, when his own text went in.)
 
 ## The reading I took
 

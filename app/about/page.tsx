@@ -45,9 +45,6 @@ export default function AboutPage() {
               {paragraph}
             </p>
           ))}
-          <p className="mt-10 max-w-[18em] text-[1.625rem] leading-tight font-semibold lg:text-[2rem]">
-            {page.statement}
-          </p>
 
           <section aria-labelledby="credentials-title" className="mt-14">
             <h2 id="credentials-title" className="display t-title">

@@ -112,6 +112,18 @@ export const techniqueGroups = [
 export const alsoOffered =
   "Also: stretching, hot stone therapy, cupping therapy, anti-cellulite massage and lymphatic drainage massage.";
 
+/**
+ * Ivan's own About text, sent Dec 8, 2026. It is word for word: change it only
+ * on his say. The About page shows all five paragraphs.
+ */
+export const aboutText = [
+  "Hi! I’m Ivan, a licensed massage therapist based in Chicago with over 4 years of professional experience.",
+  "My journey began in Russia, where I received extensive professional training and worked at one of the country’s most prestigious luxury spa hotels, serving high-profile guests, including well-known Russian celebrities and performers.",
+  "I specialize in combining different massage techniques to create a personalized experience for every client. To me, massage is an art of touch, where knowledge, care, and professionalism come together.",
+  "After moving to the United States, I completed an additional 9 months of professional education and successfully passed the challenging state licensing examination, earning my Illinois State Massage Therapy License.",
+  "Whether you need muscle recovery, tension relief, or simply time to relax, I’d be happy to welcome you!",
+];
+
 export const home = {
   hero: {
     /** The title of one of his posts. Shown in capitals. */
@@ -184,12 +196,8 @@ export const home = {
   },
   about: {
     title: "Who I am.",
-    /** Open (item 22): Ivan decides what else about his background goes here. */
-    paragraphs: [
-      "I’m Ivan, a licensed massage therapist in Chicago.",
-      "I’m truly passionate about massage and get immense joy from learning and working with the body.",
-      `I completed the 600-hour massage therapy program at Estelle Medical Academy in Skokie in 2026, and I hold Illinois license ${site.license.number}.`,
-    ],
+    /** The homepage shows his first and third paragraphs. The rest is on the About page. */
+    paragraphs: [aboutText[0], aboutText[2]],
   },
   questions: {
     title: "Questions.",
@@ -276,12 +284,8 @@ export const pages = {
     metaTitle: "About Ivan, Licensed Massage Therapist in Chicago",
     metaDescription: `Ivan is a licensed massage therapist in Chicago, Illinois license ${site.license.number}, trained at Estelle Medical Academy in Skokie. Studio in Edgewater.`,
     title: "Who I am.",
-    paragraphs: home.about.paragraphs,
-    /**
-     * Written for the site from his caption of Dec 2, 2026. The wording is not
-     * his. Open: Ivan reads it and keeps it, changes it or drops it.
-     */
-    statement: "Strength is the easy part. The work is knowing where to put it.",
+    paragraphs: aboutText,
+    /** His text doesn't carry the license number, and the About page must show it. This block does. */
     credentialsTitle: "Training and license.",
     credentials: [
       {
