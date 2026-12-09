@@ -4,9 +4,24 @@ Drafted Dec 5, 2026. Approved by Brandon Dec 6, 2026.
 
 ## Status, Dec 8, 2026
 
-Ivan answered on Dec 8. His answers are in `content/site.ts` and recorded in Part 3 of `BUILD-PROMPT.md`. Nothing is live. The repo is on GitHub; Brandon commits and pushes from his Mac.
+Ivan answered on Dec 8. His answers are in `content/site.ts` and recorded in Part 3 of `BUILD-PROMPT.md`. The site went live at https://ivanbodywork.com on the evening of Dec 8, with interim photos and the open items below. The repo is on GitHub; Brandon commits and pushes from his Mac.
 
-Domain: ivanbodywork.com, bought by Brandon on Dec 8. `url` in `content/site.ts` is `https://ivanbodywork.com`, which switches on the canonical links, the share image tags, the sitemap entries and the sitemap line in `robots.txt`. The domain doesn't point anywhere yet.
+Domain: ivanbodywork.com, bought by Brandon on Dec 8. `url` in `content/site.ts` is `https://ivanbodywork.com`, which switches on the canonical links, the share image tags, the sitemap entries and the sitemap line in `robots.txt`. The registrar is Namecheap. The nameservers are InMotion's, `ns1.inmotionhosting.com` and `ns2.inmotionhosting.com`, so the DNS records are edited in Brandon's cPanel (Zone Editor), not at Namecheap.
+
+Hosting: Brandon's cPanel, settled Dec 8, in place of Cloudflare Pages. `public/.htaccess` carries the server rules: the not-found page, one https address without www, cache times, file types and compression. The Privacy page now says visits are counted from the server's own log, because nothing else counts them. The host is an InMotion Hosting VPS that Brandon has a cPanel account on.
+
+How it went live, Dec 8, for `docs/launch-checklist.md` in Phase 5:
+1. Brandon added `ivanbodywork.com` in cPanel as a domain with its own folder.
+2. He uploaded `ivanbodywork-site.zip`, the contents of `out/`, into that folder and extracted it.
+3. DNS first went in as two A records at Namecheap. The certificate could not be issued that way (see the first host note), so he set the nameservers at Namecheap to InMotion's.
+4. He ran AutoSSL from cPanel, SSL/TLS Certificates, Status tab. The Let's Encrypt certificate covers `ivanbodywork.com` and `*.ivanbodywork.com`, runs to Mar 9, 2027, and renews by itself.
+
+Host notes, found during go-live:
+- Certificates. The server redirects `/.well-known/acme-challenge/` to another site's domain for every site on it, the server's own hostname included, so Let's Encrypt can't check a domain over http there. It's in the server's config and needs root to remove. Until then a certificate is only issued, and renewed, for a domain whose nameservers are InMotion's. Moving the nameservers away would break the next renewal.
+- Firewall. Plain http requests with curl's default user agent get 406. Every check needs a browser user agent (`curl -A "Mozilla/5.0"`).
+- Rate limit. The server answers 429 to a burst of requests from one address. A visitor's first view is 18 requests on a phone and 33 on a desktop, and a normal visit through five more pages drew no 429. Eighteen full page loads in a row did. Bulk checks pause 8 seconds between pages.
+- Cache. An nginx proxy in front of Apache answers pages from its own cache (`x-proxy-cache: HIT`) even though the pages say `no-cache`. To confirm at the next upload: how long it keeps a page, and how to clear it from cPanel.
+- The same site also answers at `ivanbodywork.com.madebybrandon.co`, the internal name cPanel gives the folder. The canonical links point at the real address.
 
 What his answers changed:
 - Name: IVAN.BODYWORK, for now. It's the wordmark, the page titles and the name search engines get.
@@ -31,16 +46,29 @@ Open with Ivan:
 - Still unanswered from the Dec 5 list: 11, 14, 16, 17, 18, 19, 21, 23, 24, and his email. Item 18 has a date on it: the license expires Dec 31, 2026.
 
 Open with Brandon:
-- The domain's account, for the hand-off notes: the registrar, and whose account and email it sits under.
+- The domain's account, for the hand-off notes: whose Namecheap account and email it sits under.
 - Booking stays by message, or Ivan sets up a Google booking page (decision 8).
-- Hosting: Brandon leans to his own cPanel (Dec 8), not final. If so, the build needs an `.htaccess`, and the visit counter on the Privacy page needs a decision.
+- Who has root on the VPS, to get the certificate-check redirect removed (first host note).
+- A visit counter beyond the server log, yes or no (decision 10).
 
 Checks on this build, which has interim photos:
 - `npx tsc --noEmit`, `npm run lint` and `npm run build` pass.
 - axe reports zero violations on all nine pages at 390 and 1440 wide.
 - Every page reads with JavaScript off. The header holds the longer name from 320 to 1440 wide.
 - With the domain set, every page but the not-found page carries its canonical link and share image, the sitemap lists eight pages, and `robots.txt` names the sitemap.
-- Lighthouse, mobile, as performance / accessibility / best practices / SEO: Home 99/100/100/100, Services 99/100/100/100, About 99/100/100/100, FAQ 98/100/100/100, Policies 99/100/100/100, Privacy 96/100/100/100, Gift certificates 98/100/100/100, Book 100/100/100/100.
+- Served from Apache 2.4.58 with `public/.htaccess`: http and www redirect to the one https address in a single hop, a missing page answers 404 with the not-found page, pages and page data revalidate, fingerprinted files cache for a year, photos for a week, AVIF, WebP and WOFF2 go out with the right type, text is gzipped, folder listings are off, and moving between pages works without errors.
+- Lighthouse, mobile, as performance / accessibility / best practices / SEO: Home 99/100/100/100, Services 99/100/100/100, About 99/100/100/100, FAQ 98/100/100/100, Policies 99/100/100/100, Privacy 96/100/100/100, Gift certificates 98/100/100/100, Book 100/100/100/100. Measured before the domain and the server rules.
+
+Checks on the live site, Dec 8, about 10:45 PM Central:
+- The certificate is valid for the bare domain and for www. TLS 1.0 and 1.1 are refused. Pages come over HTTP/2.
+- `http://`, `http://www.` and `https://www.` each reach `https://ivanbodywork.com` in one redirect. All eight pages answer 200 with the right canonical link and the license number. A missing page answers 404 with the not-found page. `/.htaccess` and `/img/` answer 403.
+- `robots.txt` and the sitemap are served, and all eight sitemap addresses answer 200. The share image answers 200 as a JPEG.
+- Cache headers, file types and gzip match the Apache test above. No cookie is set.
+- Googlebot, Bingbot, Facebook and Instagram, iMessage, WhatsApp, Slack, LinkedIn and Applebot user agents all get 200 on the home page. Googlebot, Facebook and WhatsApp also get 200 on the share image, `robots.txt` and the sitemap.
+- axe reports zero violations on all nine pages at 390 and 1440 wide, and nothing overflows.
+- A replayed visit, home then five more pages by clicking, moves between pages without a reload and without an error, on a phone and on a desktop.
+- Lighthouse 13.7, mobile, run from the cloud session: Home 100/100/100/100, Services 99/100/100/100, About 100/100/100/100, FAQ 98/100/100/100, Gift certificates 99/100/100/100, Policies 97/100/100/100, Privacy 99/100/100/100, Book 99/100/100/100.
+- This is not the final Phase 4 pass. That one waits for Ivan's own photos and his open answers.
 
 No box in the page list is ticked: every page still has something open above.
 
@@ -161,15 +189,16 @@ Left out of the seeds on purpose:
 4. Google plan: not sure a free account's single booking page can hold three session lengths. The prompt says to check in Ivan's account before designing the flow, and that's still the right move. Only matters if decision 8 goes to a calendar.
 5. Meta Pixel: only if his ads will point at the site. Default is no Pixel and no cookies.
 6. Where the build runs: connect the repo folder to this chat, or run Phase 2 on from Claude Code inside it. Settled Dec 6: the folder is connected. Builds and checks run in the cloud session, and the source files are written back to the folder.
-7. Domain: still open. Settled Dec 8: ivanbodywork.com. The site's address is the bare domain, `https://ivanbodywork.com`, and `www` redirects to it. It's shorter and it matches the name. A host that can't serve a bare domain would change my mind; cPanel and Cloudflare both can.
+7. Domain: still open. Settled Dec 8: ivanbodywork.com. The site's address is the bare domain, `https://ivanbodywork.com`, and `www` redirects to it. It's shorter and it matches the name. A host that can't serve a bare domain would change my mind; cPanel and Cloudflare both can. DNS: I first chose A records at Namecheap, to keep DNS in the account that owns the domain. That was reversed the same night: this server can only get a certificate for a domain on InMotion's nameservers (see the host notes in Status). If the server's redirect of the certificate-check path is removed, A records at Namecheap work again.
 8. Booking: the build prompt calls for an embedded Google Calendar booking page. Ivan books by text, Instagram and Facebook, and takes no calls. I built the Book page around messages, because that's how he works today and it needs nothing set up. It costs him the back-and-forth on every booking, and a visitor at midnight can't lock in a time. If he wants clients to pick a time themselves, he sets up the Google page and its link goes into `bookingEmbedUrl`.
 9. The street address: `BUILD-PROMPT.md` records the address from his Instagram bio, twice. He now says he doesn't want it published. Redact both mentions, or keep them and keep the repo private. Settled Dec 8: both mentions are removed, before any commit.
+10. Hosting and counting visits. Settled Dec 8: Brandon's cPanel. I left out any analytics script, so the server's own log is the only count, and the Privacy page says so. It costs per-page numbers that leave out bots. Brandon wanting those numbers would change my mind: the Cloudflare Web Analytics snippet runs on any host, and the Privacy line changes back with it.
 
 ## What blocks what
 
 - Phase 2, the homepage: items 1, 2, 4 and 16, plus the repo folder. Built Dec 6 without them, on the facts already confirmed. Those four still change what it shows.
 - Phase 3, the other pages: everything else on the list, plus Ivan's Google booking page. Built Dec 6 as far as it goes; see Status.
-- Before launch: item 18 (license renewed past 12/31/2026), and a re-read of sections 30 and 50 of the Massage Therapy Practice Act as amended by Public Act 104-0796. The Act itself now runs to January 1, 2032.
+- Before launch: item 18 (license renewed past 12/31/2026), and a re-read of sections 30 and 50 of the Massage Therapy Practice Act as amended by Public Act 104-0796. The Act itself now runs to January 1, 2032. The re-read is done, Dec 8, from the Public Act on ilga.gov, and the site needs no change. Section 50 still requires the license number on all advertisements, and the number is on every page. Section 30 now also reserves "LMT" and "MT" for licensees, which Ivan is. Section 32 is about his practice and not the site: the license is displayed where he works, and a client can ask to see it with a photo ID. This is my reading of the text, not legal advice.
 
 ## Ask list sent to Ivan, Dec 5, 2026
 

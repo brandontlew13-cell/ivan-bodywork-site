@@ -1,0 +1,64 @@
+# IVAN.BODYWORK: rules for the Apache or LiteSpeed server behind cPanel.
+# Next.js copies this file from public/ into out/ on every build. On the
+# server it sits in the site's document root, next to index.html.
+
+# The not-found page.
+ErrorDocument 404 /404.html
+
+# No folder listings.
+Options -Indexes
+
+# File types older servers don't know.
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+</IfModule>
+
+# One address: https, without www. Plain http and www both redirect to it.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Certificate checks fetch files under /.well-known/ over plain http.
+  RewriteRule ^\.well-known/ - [L]
+
+  # The REDIRECT_STATUS line keeps both rules off the server's own hand-off to
+  # the not-found page, so a missing address answers 404 and not a redirect.
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# How long browsers keep files.
+<IfModule mod_headers.c>
+  # Pages, and the page data the site's router fetches: ask for a new copy on
+  # every visit, so an update shows at once.
+  <FilesMatch "\.(html|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Scripts, styles and fonts. Next.js puts a fingerprint in each file name, so
+  # a changed file gets a new name and the old copy can be kept for a year.
+  # Every such file in the build sits under /_next/static/. Don't add one to
+  # public/ under a plain name, or browsers will keep it for a year.
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Photos and icons keep their names when they change, so a week.
+  <FilesMatch "\.(avif|webp|jpe?g|png|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# Send text files compressed.
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+  </IfModule>
+</IfModule>

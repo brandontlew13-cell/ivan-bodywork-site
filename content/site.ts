@@ -426,7 +426,8 @@ export const pages = {
     title: "Privacy.",
     lead: "This site is built to collect as little as possible.",
     /**
-     * Written for the site as it launches: Cloudflare Web Analytics on, booking
+     * Written for the site as it launches: hosted on Brandon's cPanel with no
+     * analytics script (any visit count comes from the server's own log), booking
      * by text and Instagram, no Meta Pixel. Re-read it if any of those change.
      */
     sections: [
@@ -440,7 +441,8 @@ export const pages = {
       {
         title: "How visits are counted",
         items: [
-          "Visits are counted with Cloudflare Web Analytics. It uses no cookies and does not follow you to other sites.",
+          "The server that hosts this site keeps a standard log of each request: the page, the time, the IP address, the browser, and the page that linked here, if there was one. Visits are counted from that log.",
+          "There are no tracking scripts, and nothing follows you to other sites.",
         ],
       },
       {
