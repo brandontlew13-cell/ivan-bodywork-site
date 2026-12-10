@@ -10,7 +10,7 @@ export function WorkPhotos() {
         return (
           <figure
             key={item.photo}
-            className={`relative ${last ? "col-span-2 lg:col-span-1" : ""}`}
+            className={`drift-frame relative ${last ? "col-span-2 lg:col-span-1" : ""}`}
           >
             <Photo
               id={item.photo}

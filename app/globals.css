@@ -316,3 +316,170 @@
     opacity: 1;
   }
 }
+
+/*
+  Motion, added Dec 9, 2026. Three things move, and only as the page is
+  scrolled:
+    1. a light bar down the left edge fills as you go down the page;
+    2. on the home page the studio photo opens from a slit;
+    3. photos drift a little inside their frames.
+  components/Motion.tsx supplies the numbers: --lit, --p and --drift. Every
+  rule is in the one @media block below. A browser skips that block when the
+  visitor has asked for less motion, when JavaScript is off, on paper, and in
+  browsers older than late 2023. Skipped, the pages are the still layout
+  above, and nothing is missing from them.
+
+  The block sits outside the layers on purpose. Rules outside a layer win
+  over Tailwind's utility classes, and a few of these have to.
+*/
+.light-bar {
+  display: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* The sticky header, and the dock that phones pin to the bottom. */
+  :root {
+    --header-h: 4rem;
+    --dock-h: calc(3.75rem + 1px + env(safe-area-inset-bottom));
+  }
+
+  @media (width >= 48rem) {
+    :root {
+      --header-h: 4.5rem;
+      --dock-h: 0px;
+    }
+  }
+
+  /* 1. The light bar. It stands in the left margin between the header and
+     the dock. The lit part starts at the top and grows with --lit. From
+     tablets up it leans a little, like the one in his studio. */
+  .light-bar {
+    display: block;
+    position: fixed;
+    z-index: 20;
+    top: var(--header-h);
+    bottom: var(--dock-h);
+    left: 0.375rem;
+    width: 3px;
+    /* The unlit part: faint on the black page and over a photo alike. */
+    background: rgb(210 195 170 / 0.1);
+    pointer-events: none;
+  }
+
+  .light-bar > span {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      #ffd9b0,
+      var(--color-light) 18%,
+      var(--color-light) 82%,
+      #b33606
+    );
+    box-shadow: 0 0 12px 1px rgb(234 87 36 / 0.5);
+    transform: scaleY(var(--lit, 0.14));
+    transform-origin: top;
+  }
+
+  @media (width >= 48rem) {
+    .light-bar {
+      left: 1.5rem;
+      transform: rotate(1.1deg);
+      transform-origin: top;
+    }
+
+    .light-bar > span {
+      box-shadow:
+        0 0 18px 2px rgb(234 87 36 / 0.55),
+        0 0 60px 8px rgb(204 63 12 / 0.28);
+    }
+  }
+
+  /* One light line at a time. With the bar on, the line beside the hero
+     headline and the sign-off gives way to it, and that text moves back to
+     the left edge of the page. */
+  .light-line {
+    padding-left: 0;
+  }
+
+  .light-line::before {
+    content: none;
+  }
+
+  /* 2. The studio photo, home page only. --p runs from 0 to 1 as the section
+     is scrolled through. At 0 the photo is a slit around the light bar in
+     the picture, which stands 42.6% of the way across it. At 1 it is the
+     whole photo. */
+  .studio-reveal .studio-photo img {
+    clip-path: inset(
+      0 calc((1 - var(--p, 1)) * 55.6%) 0 calc((1 - var(--p, 1)) * 42.6%)
+    );
+  }
+
+  /* The photo's label waits until the photo has opened past it. */
+  .studio-reveal .studio-photo > .caption {
+    opacity: clamp(0, calc((var(--p, 1) - 0.94) * 17), 1);
+  }
+
+  /* Someone moving through the page by keyboard gets it open at once. */
+  .studio-reveal:focus-within {
+    --p: 1 !important;
+  }
+
+  /* Wide screens: the section stays on screen while the photo opens, and
+     the words beside it arrive once it is about half open. They fade in over
+     a short stretch of scrolling, so they are not left dim for long. */
+  @media (width >= 64rem) and (height >= 40rem) {
+    .studio-reveal {
+      --shown: clamp(0, calc((var(--p, 1) - 0.42) * 5), 1);
+      height: calc(230vh - var(--header-h));
+    }
+
+    .studio-reveal .studio-text {
+      opacity: var(--shown);
+      transform: translateY(calc((1 - var(--shown)) * 1.625rem));
+    }
+
+    .studio-reveal > .studio-pin {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100svh - var(--header-h));
+      padding-block: 0;
+    }
+
+    .studio-reveal .studio-photo img {
+      max-height: min(46rem, calc(100svh - var(--header-h) - 5rem));
+    }
+  }
+
+  /* Phones and tablets: the photo alone stays on screen while it opens. The
+     words follow it up the page and are never hidden. */
+  @media (width < 64rem) and (height >= 30rem) {
+    .studio-reveal .studio-track::after {
+      content: "";
+      display: block;
+      height: 70vh;
+    }
+
+    .studio-reveal .studio-photo {
+      position: sticky;
+      top: calc(var(--header-h) + 0.5rem);
+    }
+
+    .studio-reveal .studio-photo img {
+      max-height: calc(100svh - var(--header-h) - var(--dock-h) - 1.5rem);
+    }
+  }
+
+  /* 3. Photo drift. The frame crops and the photo, a little larger than the
+     frame, slides inside it: --drift runs from -1 to 1 as the frame crosses
+     the screen. */
+  .drift-frame {
+    overflow: hidden;
+  }
+
+  .drift-frame img {
+    transform: translate3d(0, calc(var(--drift, 0) * 5.5%), 0) scale(1.12);
+    will-change: transform;
+  }
+}

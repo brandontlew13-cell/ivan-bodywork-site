@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { BookDock } from "@/components/BookDock";
+import { Motion } from "@/components/Motion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { labels, site } from "@/content/site";
@@ -36,7 +37,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${cinzel.variable} ${archivo.variable}`}>
+    // data-scroll-behavior tells Next to drop the stylesheet's smooth
+    // scrolling while it changes pages. Without it a page opened from
+    // part-way down another one slides up from there, playing the studio
+    // photo backwards on the way, and stops a header's height short of the top.
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${cinzel.variable} ${archivo.variable}`}
+    >
       <body>
         <a href="#main" className="skip-link">
           {labels.skip}
@@ -45,6 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <SiteFooter />
         <BookDock />
+        <Motion />
       </body>
     </html>
   );

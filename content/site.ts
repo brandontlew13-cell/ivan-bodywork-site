@@ -261,11 +261,14 @@ export const footerNav = [
   { href: "/privacy/", label: "Privacy" },
 ];
 
-/** Who built the site. The last line of the footer, added Dec 9, 2026. */
+/**
+ * Who built the site. The last line of the footer, added Dec 9, 2026. The
+ * footer sets it in capitals: WEBSITE BY BLUEFRAME SYSTEMS.
+ */
 export const credit = {
-  lead: "Made by",
+  lead: "Website by",
   name: "Blueframe Systems",
-  url: "https://blueframesystems.com",
+  url: "https://blueframesystems.com/",
 } as const;
 
 /** Every page on the site. The sitemap is built from this list. */
@@ -444,7 +447,7 @@ export const pages = {
      *
      * The booking wording follows bookingEmbedUrl. The calendar wording was
      * checked against the Cal.com link on Dec 9, 2026: the form asks for a name,
-     * an email and a mobile number, and Cal.com sets cookies of its own
+     * an email, a mobile number and which massage, and Cal.com sets cookies of its own
      * (Cloudflare's bot check, and one that holds a picked time). Check it
      * again whenever the link's booking form changes. A notes box on that form
      * would invite health details, so it stays switched off.
@@ -474,7 +477,7 @@ export const pages = {
         items: site.bookingEmbedUrl
           ? [
               "The booking calendar is run by Cal.com. On a wide screen the Book page shows it in a frame, so opening that page connects your browser to Cal.com. On a smaller screen it opens on Cal.com’s own page when you tap the button.",
-              "Cal.com receives what you enter to book: your name, your email, your mobile number and the time you pick. It passes that to me and emails you when I confirm.",
+              "Cal.com receives what you enter to book: your name, your email, your mobile number, the massage you want and the time you pick. It passes that to me and emails you when I confirm.",
               "A confirmed session goes on my calendar, which is a Google Calendar.",
               "Cal.com sets cookies of its own while you use the calendar, to tell people from automated traffic and to hold a time while you fill in the form. Its privacy policy is at cal.com/privacy.",
               "You can also book by text message or on Instagram. This site never sees those messages.",

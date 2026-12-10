@@ -68,9 +68,10 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
-        {/* The builder's credit. "noopener" without "noreferrer", so the
-            builder's site can see that a visit came from here. */}
-        <p className="text-[0.8125rem] text-shade md:col-span-2">
+        {/* The builder's credit, in capitals. "noopener" without
+            "noreferrer", so the builder's site can see that a visit came
+            from here. */}
+        <p className="text-[0.8125rem] uppercase text-shade md:col-span-2">
           {credit.lead}{" "}
           <a
             href={credit.url}

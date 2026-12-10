@@ -193,7 +193,9 @@ Section order:
 10. "INVITE ME." with booking, contact and hours
 11. Footer with the license number
 
-Motion: one moment. The light line draws down beside the headline on load. Visitors who prefer reduced motion get it static. Nothing else moves on its own.
+Motion, as first set: one moment. The light line draws down beside the headline on load. Visitors who prefer reduced motion get it static. Nothing else moves on its own.
+
+Motion, changed Dec 9, 2026, at Brandon's request: three things move as the page is scrolled, and still nothing moves on its own. The light line is now a bar down the left margin that fills as you go down the page. The studio photo on the home page opens from a slit. Photos drift a little inside their frames. Visitors who prefer reduced motion, or have JavaScript off, get the still pages with the first version's light line, drawn static. `docs/plan.md` has the detail under "Motion, Dec 9".
 
 Small parts: 2 px corners on buttons and fields, 1 px Curtain hairlines, no shadows.
 

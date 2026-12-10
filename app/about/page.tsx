@@ -36,6 +36,7 @@ export default function AboutPage() {
             id="portrait"
             priority
             sizes="(min-width: 64rem) 34vw, 100vw"
+            frameClassName="drift-frame block max-w-md"
             className="w-full max-w-md object-cover"
           />
         </figure>

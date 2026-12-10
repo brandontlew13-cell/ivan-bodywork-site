@@ -47,7 +47,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <div className="relative order-first lg:order-none lg:self-stretch">
+        <div className="drift-frame relative order-first lg:order-none lg:self-stretch">
           <Photo
             id="lakefront"
             priority
@@ -107,7 +107,7 @@ export default function HomePage() {
 
       <WorkPhotos />
 
-      <Studio />
+      <Studio reveal />
 
       <MobileSessions />
 
@@ -121,6 +121,7 @@ export default function HomePage() {
           <Photo
             id="portrait"
             sizes="(min-width: 64rem) 34vw, 100vw"
+            frameClassName="drift-frame block max-w-md"
             className="w-full max-w-md object-cover"
           />
         </figure>
