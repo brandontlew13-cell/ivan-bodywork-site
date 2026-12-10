@@ -69,13 +69,26 @@ export default function BookPage() {
 
         {embedUrl ? (
           <section aria-label={page.calendarTitle}>
+            {/*
+              Below 1024px the calendar opens on its own page. In a frame that
+              narrow it switches to its phone layout, which is taller than the
+              frame, and a visitor would be scrolling a box inside the page.
+            */}
+            <a
+              href={embedUrl}
+              rel="noreferrer"
+              className="btn btn-light lg:hidden"
+            >
+              {page.openCalendar}
+            </a>
+            {/* Hidden and lazy, so a phone never loads it. */}
             <iframe
               src={embedUrl}
               title={page.calendarTitle}
               loading="lazy"
-              className="block h-[52rem] w-full rounded-[2px] border-0 bg-cream"
+              className="hidden h-[52rem] w-full rounded-[2px] border-0 bg-curtain lg:block"
             />
-            <p className="mt-4">
+            <p className="mt-4 hidden lg:block">
               <a
                 href={embedUrl}
                 target="_blank"

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { footerNav, labels, mainNav, site } from "@/content/site";
+import { credit, footerNav, labels, mainNav, site } from "@/content/site";
 import { phoneLinks } from "@/lib/contact";
 
 const contactLink = "inline-block py-1 text-cream underline underline-offset-4";
@@ -68,6 +68,19 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
+        {/* The builder's credit. "noopener" without "noreferrer", so the
+            builder's site can see that a visit came from here. */}
+        <p className="text-[0.8125rem] text-shade md:col-span-2">
+          {credit.lead}{" "}
+          <a
+            href={credit.url}
+            target="_blank"
+            rel="noopener"
+            className="inline-block py-2 underline underline-offset-4"
+          >
+            {credit.name}
+          </a>
+        </p>
       </div>
     </footer>
   );

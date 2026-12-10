@@ -52,12 +52,15 @@ export const site = {
   /** Where every Book button points. */
   bookingPath: "/book/",
   /**
-   * He books by message today (answers of Dec 8), so this is null and the Book
-   * page sends people to Text and Instagram. If he sets up a Google Calendar
-   * booking page ("Appointment schedules"), put its link here: the Book page
-   * then shows the calendar. Re-read the Privacy page when that happens.
+   * His booking link on Cal.com, set up Dec 9, 2026 under his own account: one
+   * link, three lengths, and every request waits for his approval. The copy
+   * says "I confirm each request", so the link has to stay on "Requires
+   * confirmation". With a link here the Book page shows the calendar in a
+   * frame. Set to null, the Book page sends people to Text and Instagram, and
+   * the FAQ, the Privacy page and the Book page's search description go back to
+   * their by-message wording on their own.
    */
-  bookingEmbedUrl: null as string | null,
+  bookingEmbedUrl: "https://cal.com/ivanbodywork/session" as string | null,
   instagram: {
     handle: "ivan.bodywork",
     url: "https://www.instagram.com/ivan.bodywork/",
@@ -258,6 +261,13 @@ export const footerNav = [
   { href: "/privacy/", label: "Privacy" },
 ];
 
+/** Who built the site. The last line of the footer, added Dec 9, 2026. */
+export const credit = {
+  lead: "Made by",
+  name: "Blueframe Systems",
+  url: "https://blueframesystems.com",
+} as const;
+
 /** Every page on the site. The sitemap is built from this list. */
 export const routes = [
   "/",
@@ -333,7 +343,7 @@ export const pages = {
     path: "/faq/",
     metaTitle: `Questions: Sessions, Prices, Mobile Visits | ${site.name}`,
     metaDescription:
-      "Session lengths and prices, hours, how to book by text, parking, payment and mobile sessions. Answers to read before you book a massage in Chicago.",
+      "Session lengths and prices, hours, how to book, parking, payment and mobile sessions. Answers to read before you book a massage in Chicago.",
     title: "Questions.",
     /** The homepage shows the five in home.questions.items; this page adds these. */
     more: [
@@ -343,7 +353,9 @@ export const pages = {
       },
       {
         question: "How do I book?",
-        answer: `Text me at ${site.phone} or message me on Instagram, and we’ll set a time. I don’t take calls.`,
+        answer: site.bookingEmbedUrl
+          ? `Pick a length and a time on the Book page, and I’ll confirm it. You can also text me at ${site.phone} or message me on Instagram. I don’t take calls.`
+          : `Text me at ${site.phone} or message me on Instagram, and we’ll set a time. I don’t take calls.`,
       },
       {
         question: "How do I pay?",
@@ -421,22 +433,34 @@ export const pages = {
   privacy: {
     path: "/privacy/",
     metaTitle: `Privacy | ${site.name}, Massage in Chicago`,
-    metaDescription:
-      "What this site collects (nothing you type), how visits are counted without cookies, and what happens to the messages you send to book.",
+    metaDescription: site.bookingEmbedUrl
+      ? "What this site collects, how visits are counted without cookies, and what the booking calendar receives when you book a session with Ivan."
+      : "What this site collects (nothing you type), how visits are counted without cookies, and what happens to the messages you send to book.",
     title: "Privacy.",
     lead: "This site is built to collect as little as possible.",
     /**
-     * Written for the site as it launches: hosted on Brandon's cPanel with no
-     * analytics script (any visit count comes from the server's own log), booking
-     * by text and Instagram, no Meta Pixel. Re-read it if any of those change.
+     * Hosted on Brandon's cPanel with no analytics script (any visit count comes
+     * from the server's own log) and no Meta Pixel. Re-read it if either changes.
+     *
+     * The booking wording follows bookingEmbedUrl. The calendar wording was
+     * checked against the Cal.com link on Dec 9, 2026: the form asks for a name,
+     * an email and a mobile number, and Cal.com sets cookies of its own
+     * (Cloudflare's bot check, and one that holds a picked time). Check it
+     * again whenever the link's booking form changes. A notes box on that form
+     * would invite health details, so it stays switched off.
      */
     sections: [
       {
         title: "What this site collects",
-        items: [
-          "Nothing you type. There are no forms and no accounts here.",
-          "The site sets no cookies.",
-        ],
+        items: site.bookingEmbedUrl
+          ? [
+              "Nothing you type. This site’s own pages have no forms and no accounts, and they set no cookies.",
+              "Booking is the one exception: the calendar belongs to Cal.com, a scheduling service. The section on booking says what it receives.",
+            ]
+          : [
+              "Nothing you type. There are no forms and no accounts here.",
+              "The site sets no cookies.",
+            ],
       },
       {
         title: "How visits are counted",
@@ -447,25 +471,37 @@ export const pages = {
       },
       {
         title: "Booking and messages",
-        items: [
-          "You book by text message or on Instagram. This site never sees those messages.",
-          "I use what you send me to reply and to manage your appointment. Nothing else.",
-        ],
+        items: site.bookingEmbedUrl
+          ? [
+              "The booking calendar is run by Cal.com. On a wide screen the Book page shows it in a frame, so opening that page connects your browser to Cal.com. On a smaller screen it opens on Cal.com’s own page when you tap the button.",
+              "Cal.com receives what you enter to book: your name, your email, your mobile number and the time you pick. It passes that to me and emails you when I confirm.",
+              "A confirmed session goes on my calendar, which is a Google Calendar.",
+              "Cal.com sets cookies of its own while you use the calendar, to tell people from automated traffic and to hold a time while you fill in the form. Its privacy policy is at cal.com/privacy.",
+              "You can also book by text message or on Instagram. This site never sees those messages.",
+              "I use what you send me to reply and to manage your appointment. Nothing else.",
+            ]
+          : [
+              "You book by text message or on Instagram. This site never sees those messages.",
+              "I use what you send me to reply and to manage your appointment. Nothing else.",
+            ],
       },
     ],
   },
   book: {
     path: "/book/",
     metaTitle: `Book a Massage in Edgewater, Chicago | ${site.name}`,
-    metaDescription:
-      "Book a 60, 90 or 120 minute massage with Ivan in Edgewater, Chicago. Text or message to set a time. Every day, 8 AM to 10 PM, by appointment only.",
+    metaDescription: site.bookingEmbedUrl
+      ? "Book a 60, 90 or 120 minute massage with Ivan in Edgewater, Chicago. Pick a time online and Ivan confirms it. Every day, 8 AM to 10 PM, by appointment."
+      : "Book a 60, 90 or 120 minute massage with Ivan in Edgewater, Chicago. Text or message to set a time. Every day, 8 AM to 10 PM, by appointment only.",
     title: "Book a session.",
-    /** How he books today (answers of Dec 8). Shown while there is no calendar link. */
+    /** How he books by message (answers of Dec 8). Shown while there is no calendar link. */
     byMessage:
       "To book, text me or message me on Instagram, and we’ll set a time.",
-    /** Shown above the calendar once bookingEmbedUrl is set. */
-    lead: "Pick a length, then pick a time.",
+    /** Shown at the top of the page once bookingEmbedUrl is set. */
+    lead: "Pick a length and a time. I confirm each request.",
     calendarTitle: "Ivan’s booking calendar",
+    /** The button that opens the calendar on screens too narrow for the frame. */
+    openCalendar: "Pick a time",
     fallback: "Calendar not loading? Open it in a new tab.",
     paymentLabel: "Payment",
     beforeTitle: "Before you book.",
