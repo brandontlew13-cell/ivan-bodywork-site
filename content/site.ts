@@ -451,6 +451,12 @@ export const pages = {
      * (Cloudflare's bot check, and one that holds a picked time). Check it
      * again whenever the link's booking form changes. A notes box on that form
      * would invite health details, so it stays switched off.
+     *
+     * Since Dec 10, 2026, Cal.com also posts each booking to ivan-followups
+     * (Brandon's app on Vercel, with Neon and Resend). It keeps name, email,
+     * session times and a log of what it sent, and emails one review request
+     * after a client's first session. If its reminders to book again are
+     * switched on, or it starts keeping more, change "After your session" first.
      */
     sections: [
       {
@@ -481,13 +487,25 @@ export const pages = {
               "A confirmed session goes on my calendar, which is a Google Calendar.",
               "Cal.com sets cookies of its own while you use the calendar, to tell people from automated traffic and to hold a time while you fill in the form. Its privacy policy is at cal.com/privacy.",
               "You can also book by text message or on Instagram. This site never sees those messages.",
-              "I use what you send me to reply and to manage your appointment. Nothing else.",
+              "I use what you send me to reply, to manage your appointment and for the one email described below. Nothing else.",
             ]
           : [
               "You book by text message or on Instagram. This site never sees those messages.",
               "I use what you send me to reply and to manage your appointment. Nothing else.",
             ],
       },
+      ...(site.bookingEmbedUrl
+        ? [
+            {
+              title: "After your session",
+              items: [
+                "When you book here, Cal.com also sends the booking to a small system that handles my follow-up email. It keeps your name, your email, your session times and a note of any email it sends you, nothing more. It runs on Vercel, stores them with Neon and sends the email through Resend.",
+                "The morning after the first session you book here, it emails you once to ask for an honest review on Google. It sends you nothing else.",
+                "That email has a link to unsubscribe.",
+              ],
+            },
+          ]
+        : []),
     ],
   },
   book: {
