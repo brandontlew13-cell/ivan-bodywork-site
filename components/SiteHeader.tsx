@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MenuClose } from "@/components/MenuClose";
 import { footerNav, labels, mainNav, pages, site } from "@/content/site";
 import { phoneLinks } from "@/lib/contact";
 
@@ -11,7 +12,9 @@ const bookButton =
  * The bar at the top of every page. From 1024px the links sit inline.
  * Narrower screens get a Menu that opens without JavaScript. In that menu the
  * page you are on is a label and not a link: a link to the open page would
- * go nowhere and leave the menu open.
+ * go nowhere and leave the menu open. components/MenuClose.tsx closes the
+ * menu on a tap or a scroll outside it, on Escape, when the Tab key leaves
+ * it, and when one of its links is followed.
  *
  * On the Book page the orange button does the booking itself. From 1024px,
  * where the calendar is on the page, it jumps down to it. Below that it
@@ -117,6 +120,7 @@ export function SiteHeader({ path }: { path?: string }) {
               </ul>
             </nav>
           </details>
+          <MenuClose />
         </div>
       </div>
     </header>
