@@ -23,7 +23,7 @@ export function Studio() {
           <figure className="studio-photo relative -mx-5 md:mx-0">
             <Photo
               id="studio"
-              sizes="(min-width: 84rem) 36rem, (min-width: 64rem) 42vw, 100vw"
+              sizes="(min-width: 84rem) 36rem, (min-width: 64rem) 42vw, (min-width: 48rem) calc(100vw - 7rem), 100vw"
               className="aspect-[3/4] w-full object-cover lg:max-h-[46rem]"
             />
           </figure>

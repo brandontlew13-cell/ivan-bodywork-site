@@ -34,6 +34,10 @@ export default function HomePage() {
         frame is a low band, and the lower part would cut his head off. There
         the band is a little taller and sits on his head, his hands and the
         client's shoulders.
+
+        From 1024px a tall screen draws the photo wider than its frame, so
+        the focus sits right of centre to keep her head and his hands in it,
+        drift included.
       */}
       <section
         aria-labelledby="hero-title"
@@ -58,7 +62,7 @@ export default function HomePage() {
             id="lakefront"
             priority
             sizes="(min-width: 64rem) 44vw, 100vw"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_80%] max-lg:landscape:object-[50%_64%] lg:object-[50%_38%]"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_80%] max-lg:landscape:object-[50%_64%] lg:object-[70%_38%]"
           />
           <div aria-hidden="true" className="hero-fade" />
         </div>
