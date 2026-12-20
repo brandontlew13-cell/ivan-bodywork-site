@@ -177,7 +177,9 @@ const lengths = (() => {
 /**
  * The terms of a session, written once. The Policies page prints each group
  * under its title. Above the calendar the Book page shows only the terms that
- * can cost a client money, with a link to the rest.
+ * can cost a client money, with a link to the rest. A sentence here that
+ * starts with "I" joins it to the next word with a non-breaking space
+ * (\u00a0), so no line ends on a lone "I".
  * Open (item 23): Ivan confirms this wording, the conduct sentence most of all.
  */
 const standards = {
@@ -185,7 +187,7 @@ const standards = {
   draped: "Sessions are therapeutic only, and you are draped throughout.",
   /** The standard that can cost a client money, so the Book page shows it too. */
   conduct:
-    "I end any session for inappropriate conduct, and that session is charged in full.",
+    "I\u00a0end any session for inappropriate conduct, and that session is charged in full.",
 };
 
 const health = {
@@ -202,9 +204,9 @@ const health = {
  */
 const cancellation = {
   title: "If your plans change",
-  text: "I don’t charge a cancellation fee, but tell me as early as you can.",
+  text: "I\u00a0don’t charge a cancellation fee, but tell me as early as you can.",
   inline:
-    "I don’t charge a cancellation fee. If your plans change, tell me as early as you can.",
+    "I\u00a0don’t charge a cancellation fee. If your plans change, tell me as early as you can.",
 } as { title: string; text: string; inline: string } | null;
 
 /**
