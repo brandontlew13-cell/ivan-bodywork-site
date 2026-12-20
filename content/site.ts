@@ -551,11 +551,13 @@ export const pages = {
     /**
      * How he books by message (answers of Dec 8). Shown under the heading
      * while there is no calendar link. It and `lead` say massage, which the
-     * heading and the terms on a phone's first screen leave out.
+     * heading and the terms on a phone's first screen leave out. In both, the
+     * "I" that starts the second sentence keeps to the next word (\u00a0), as
+     * in the terms.
      */
-    byMessage: `To book a massage, text me or message me on Instagram, and we’ll set a time. I work every day from ${site.hours.range}.`,
+    byMessage: `To book a massage, text me or message me on Instagram, and we’ll set a time. I\u00a0work every day from ${site.hours.range}.`,
     /** Shown under the heading once bookingEmbedUrl is set. */
-    lead: "Pick a length and a time for a massage at my studio in Edgewater. I confirm each request.",
+    lead: "Pick a length and a time for a massage at my studio in Edgewater. I\u00a0confirm each request.",
     calendarTitle: "Ivan’s booking calendar",
     /** The button that opens the calendar on screens too narrow for the frame. */
     openCalendar: "Pick a time",
