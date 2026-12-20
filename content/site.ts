@@ -177,7 +177,7 @@ const lengths = (() => {
 /**
  * The terms of a session, written once. The Policies page prints each group
  * under its title. Above the calendar the Book page shows only the terms that
- * can cost a client money, in the same sentences, with a link to the rest.
+ * can cost a client money, with a link to the rest.
  * Open (item 23): Ivan confirms this wording, the conduct sentence most of all.
  */
 const standards = {
@@ -545,7 +545,11 @@ export const pages = {
     metaDescription: site.bookingEmbedUrl
       ? "Book a 60, 90 or 120 minute massage with Ivan in Edgewater, Chicago. Pick a time online and Ivan confirms it. Every day, 8 AM to 10 PM, by appointment."
       : "Book a 60, 90 or 120 minute massage with Ivan in Edgewater, Chicago. Text or message to set a time. Every day, 8 AM to 10 PM, by appointment only.",
-    title: "Book a session",
+    /**
+     * The page's H1. It names the trade, which the menus' "Book a session"
+     * leaves out: on a phone the terms under it no longer say massage.
+     */
+    title: "Book a massage",
     /** How he books by message (answers of Dec 8). Shown while there is no calendar link. */
     byMessage: `To book, text me or message me on Instagram, and we’ll set a time. I work every day from ${site.hours.range}.`,
     /** Shown at the top of the page once bookingEmbedUrl is set. */
@@ -556,9 +560,9 @@ export const pages = {
     fallback: "Calendar not loading? Open it in a new tab.",
     /**
      * Where nobody can pick a time without passing them: the terms that can
-     * cost a client money, in the Policies page's sentences and order, and a
-     * link to the full policies under them. Late-arrival and no-show terms,
-     * once Ivan gives them, belong here too.
+     * cost a client money, from the same terms as the Policies page and in
+     * its order, and a link to the full policies under them. Late-arrival
+     * and no-show terms, once Ivan gives them, belong here too.
      */
     beforeTitle: "Before you book",
     before: [
