@@ -5,9 +5,11 @@ import { phoneLinks } from "@/lib/contact";
 const contactLink = "inline-block py-1 text-cream underline underline-offset-4";
 
 /** The foot of every page. The license number is here because Illinois law
-    puts it on every advertisement. The number is a text link, never a call. */
+    puts it on every advertisement. Where the studio is stands here too, so
+    every page says it once. The number is a text link, never a call. */
 export function SiteFooter() {
   const links = [
+    { href: "/", label: labels.home },
     ...mainNav,
     ...footerNav,
     { href: site.bookingPath, label: labels.book },
@@ -19,6 +21,7 @@ export function SiteFooter() {
         <div className="grid content-start gap-2 text-shade">
           <p className="font-semibold text-cream">{site.name}</p>
           <p>{site.tagline}</p>
+          <p>Studio in {site.studio.place}</p>
           <p>
             {site.license.state} massage therapist license {site.license.number}
           </p>
@@ -44,7 +47,6 @@ export function SiteFooter() {
           ) : null}
           {site.email ? (
             <p>
-              {labels.email}{" "}
               <a
                 href={`mailto:${site.email}`}
                 className={`${contactLink} [overflow-wrap:anywhere]`}
@@ -55,12 +57,12 @@ export function SiteFooter() {
           ) : null}
         </div>
         <nav aria-label="Footer">
-          <ul className="grid grid-cols-2 gap-x-8 gap-y-1 sm:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-x-8">
             {links.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-block py-2 underline-offset-4 hover:underline"
+                  className="inline-block py-2.5 underline-offset-4 hover:underline"
                 >
                   {item.label}
                 </Link>

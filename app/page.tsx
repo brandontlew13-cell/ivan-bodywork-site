@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import { BookLink, InstagramLink, PageLink } from "@/components/Actions";
+import { BookLink, PageLink } from "@/components/Actions";
 import { Closing } from "@/components/Closing";
 import { JsonLd } from "@/components/JsonLd";
-import { MobileSessions } from "@/components/MobileSessions";
 import { Photo } from "@/components/Photo";
-import { QuestionList } from "@/components/QuestionList";
 import { SessionPrices } from "@/components/SessionPrices";
+import { SiteShell } from "@/components/SiteShell";
 import { Studio } from "@/components/Studio";
-import { TechniqueList } from "@/components/TechniqueList";
-import { WorkPhotos } from "@/components/WorkPhotos";
-import { home, labels, mainNav, pages, site } from "@/content/site";
+import { home, pages, site } from "@/content/site";
 import { wrap } from "@/lib/layout";
 import { businessSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -24,27 +21,36 @@ export default function HomePage() {
   const [headlineFirst, headlineSecond] = home.hero.headline;
 
   return (
-    <>
+    <SiteShell path="/">
       <JsonLd data={businessSchema()} />
 
-      {/* Hero */}
+      {/*
+        Hero. On a phone it is one screen: the photo, then the headline under
+        it, then who he is and where. The photo takes whatever height the
+        words leave. From 1024px the words sit beside the photo.
+
+        Below 1024px the photo keeps its lower part, where he and the client
+        are. On a screen wider than it is tall (a phone on its side) the
+        frame is a low band, and the lower part would cut his head off. There
+        the band is a little taller and sits on his head, his hands and the
+        client's shoulders.
+      */}
       <section
         aria-labelledby="hero-title"
-        className="relative grid lg:min-h-[max(46rem,min(100svh-4.5rem,56rem))] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center"
+        className="relative grid min-h-[calc(100svh-7.8125rem)] grid-rows-[minmax(15rem,1fr)_auto] max-lg:landscape:grid-rows-[minmax(18rem,1fr)_auto] md:min-h-[calc(100svh-4.5rem)] lg:min-h-[max(46rem,min(100svh-4.5rem,56rem))] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:grid-rows-none lg:items-center"
       >
-        <div className="relative z-10 -mt-24 px-5 pb-10 md:-mt-16 md:px-14 lg:mt-0 lg:py-24 lg:pr-10 lg:pl-[max(3.5rem,calc((100vw-84rem)/2+3.5rem))]">
+        <div className="relative z-10 px-5 pt-3 pb-8 md:px-14 md:pb-12 lg:py-24 lg:pr-10 lg:pl-[max(3.5rem,calc((100vw-84rem)/2+3.5rem))]">
           <div className="light-line light-line-draw">
             <h1 id="hero-title" className="display t-hero">
               <span className="block">{headlineFirst}</span>{" "}
-              <span className="block text-gold">{headlineSecond}</span>
+              <span className="block">{headlineSecond}</span>
             </h1>
-            <p className="mt-4 max-w-[30em] text-[1.0625rem] leading-normal lg:mt-7 lg:text-xl">
-              {home.hero.lead}
+            <p className="mt-4 max-w-[30em] lg:mt-7 lg:text-xl">
+              {home.hero.intro}
             </p>
-            <div className="mt-8 hidden gap-3 md:flex">
-              <BookLink />
-              <InstagramLink />
-            </div>
+            <p className="mt-3 max-w-[30em] lg:mt-4 lg:text-xl">
+              {home.hero.where}
+            </p>
           </div>
         </div>
         <div className="drift-frame relative order-first lg:order-none lg:self-stretch">
@@ -52,117 +58,84 @@ export default function HomePage() {
             id="lakefront"
             priority
             sizes="(min-width: 64rem) 44vw, 100vw"
-            className="h-[58svh] min-h-[22rem] w-full object-cover object-[50%_38%] md:object-[50%_66%] lg:absolute lg:inset-0 lg:h-full lg:object-[50%_38%]"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_80%] max-lg:landscape:object-[50%_64%] lg:object-[50%_38%]"
           />
           <div aria-hidden="true" className="hero-fade" />
         </div>
       </section>
 
-      {/* Four hard facts */}
-      <section aria-label="At a glance" className={wrap}>
-        <dl className="grid grid-cols-2 lg:grid-cols-4">
-          {home.facts.map((item) => (
-            <div
-              key={item.fact}
-              className="border-t border-curtain py-5 pr-5 lg:py-6"
-            >
-              <dt className="text-[1.0625rem] leading-tight font-bold lg:text-xl">
-                {item.fact}
-              </dt>
-              <dd className="mt-1.5 text-[0.9375rem] leading-snug text-shade">
-                {item.detail}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* What I do */}
+      {/* Sessions: the four kinds in a sentence, and the price table. */}
       <section
-        id="services"
-        aria-labelledby="services-title"
-        className={`${wrap} py-20 lg:py-28`}
+        id="sessions"
+        aria-labelledby="sessions-title"
+        className={`${wrap} grid gap-8 py-14 lg:grid-cols-12 lg:gap-14 lg:py-24`}
       >
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
-            <h2 id="services-title" className="display t-title">
-              {home.services.title}
-            </h2>
-            <p className="mt-4 max-w-[26em]">{home.services.lead}</p>
-            <h3 className="mt-10 text-[0.9375rem] font-semibold text-shade">
-              {home.services.pricesLabel}
-            </h3>
-            <SessionPrices className="mt-3" />
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <BookLink />
-              <PageLink href={pages.services.path}>
-                {labels.allServices}
-              </PageLink>
-              <PageLink href={pages.gift.path}>{mainNav[3].label}</PageLink>
-            </div>
-          </div>
-          <TechniqueList className="lg:col-span-7" />
-        </div>
-      </section>
-
-      <WorkPhotos />
-
-      <Studio reveal />
-
-      <MobileSessions />
-
-      {/* Who I am */}
-      <section
-        id="about"
-        aria-labelledby="about-title"
-        className={`${wrap} grid items-center gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-28`}
-      >
-        <figure className="lg:col-span-5">
-          <Photo
-            id="portrait"
-            sizes="(min-width: 64rem) 34vw, 100vw"
-            frameClassName="drift-frame block max-w-md"
-            className="w-full max-w-md object-cover"
-          />
-        </figure>
-        <div className="lg:col-span-7">
-          <h2 id="about-title" className="display t-title">
-            {home.about.title}
+        <div className="lg:col-span-5">
+          <h2 id="sessions-title" className="t-label">
+            {home.sessions.title}
           </h2>
-          {home.about.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-5 max-w-[34em]">
-              {paragraph}
-            </p>
-          ))}
-          <PageLink href={pages.about.path} className="mt-6">
-            {labels.moreAbout}
+          <p className="mt-3 max-w-[26em]">{home.sessions.text}</p>
+          <PageLink href={pages.services.path} className="mt-3">
+            {home.sessions.more}
           </PageLink>
         </div>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <SessionPrices large />
+          <BookLink className="mt-8 hidden md:inline-flex" />
+        </div>
       </section>
 
-      {/* Questions */}
-      <section
-        id="questions"
-        aria-labelledby="questions-title"
-        className={`${wrap} pb-20 lg:pb-28`}
-      >
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <h2 id="questions-title" className="display t-title">
-              {home.questions.title}
-            </h2>
-            <PageLink href={pages.faq.path} className="mt-5">
-              {labels.allQuestions}
+      <Studio />
+
+      {/*
+        Mobile sessions: the short version. The fees are on /services/.
+        The rule above this block and the two after it sits on an inner
+        element, so it is as wide as the text and no wider.
+      */}
+      <section id="mobile" aria-labelledby="mobile-title" className={wrap}>
+        <div className="grid gap-3 border-t border-curtain py-14 lg:grid-cols-12 lg:gap-14 lg:py-20">
+          <h2 id="mobile-title" className="t-label lg:col-span-4">
+            {home.mobile.title}
+          </h2>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <p className="max-w-[32em]">{home.mobile.text}</p>
+            <p className="mt-3 max-w-[32em]">{home.mobile.arrange}</p>
+            <PageLink href={`${pages.services.path}#mobile`} className="mt-3">
+              {home.mobile.more}
             </PageLink>
           </div>
-          <QuestionList
-            items={home.questions.items}
-            className="lg:col-span-7"
-          />
+        </div>
+      </section>
+
+      {/*
+        About him: a photo of him at work beside one of his own paragraphs.
+        The frame is two to three so that it holds his head, his forearm and
+        his hand on the client's back at once. The focus leaves room above his
+        head for the drift, which hides up to 11.5% of the frame's top. Its
+        `sizes` allows for the drift too, which draws the photo 1.12 times its
+        box.
+      */}
+      <section id="about" aria-label={pages.about.title} className={wrap}>
+        <div className="grid gap-7 border-t border-curtain py-14 md:grid-cols-12 md:items-center md:gap-10 lg:gap-14 lg:py-20">
+          <figure className="max-w-md md:col-span-5 md:max-w-none lg:col-span-4">
+            <Photo
+              id="forearm"
+              sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 36vw, (min-width: 30rem) 28rem, 100vw"
+              frameClassName="drift-frame block w-full"
+              className="aspect-[2/3] w-full object-cover"
+              focus="50% 16%"
+            />
+          </figure>
+          <div className="md:col-span-7 lg:col-start-6">
+            <p className="max-w-[32em] lg:text-xl">{home.about.paragraph}</p>
+            <PageLink href={pages.about.path} className="mt-4">
+              {home.about.more}
+            </PageLink>
+          </div>
         </div>
       </section>
 
       <Closing />
-    </>
+    </SiteShell>
   );
 }

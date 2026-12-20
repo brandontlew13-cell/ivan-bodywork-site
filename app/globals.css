@@ -11,7 +11,7 @@
   --color-cream: #d2c3aa; /* headlines and body text */
   --color-shade: #a59482; /* secondary text */
   --color-light: #ea5724; /* the light bar: Book button and the light line only */
-  --color-gold: #c09556; /* second headline line, thin rules */
+  --color-gold: #c09556; /* his gift certificate lettering: the numerals on the gift page */
   --color-forest: #132211; /* gift certificate page only */
 }
 
@@ -43,6 +43,13 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Where the browser can, a paragraph does not end on one stranded word. */
+  main p,
+  main li,
+  main dd {
+    text-wrap: pretty;
   }
 
   :focus-visible {
@@ -85,20 +92,28 @@
     letter-spacing: 0.005em;
   }
 
-  /* 30px on a phone, 44px at 1440px. */
+  /* One of his own lines set as a heading. 30px on a phone, 44px at 1440px. */
   .t-title {
     font-weight: 600;
     font-size: clamp(1.875rem, 1.55rem + 1.333vw, 2.75rem);
     line-height: 1.04;
     letter-spacing: 0.01em;
+    text-wrap: balance;
   }
 
-  /* 51px on a phone, 150px at 1440px. Sized so "Invite me." stays on one line. */
-  .t-closing {
-    font-weight: 800;
-    font-size: clamp(2.5rem, 0.9rem + 9.4vw, 9.375rem);
-    line-height: 0.92;
-    letter-spacing: 0.005em;
+  /* A plain label over a block of text: Archivo, sentence case, no full
+     stop. Cinzel is kept for page titles and for Ivan's own lines. */
+  .t-label {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  @media (width >= 64rem) {
+    .t-label {
+      font-size: 1.375rem;
+    }
   }
 
   .btn {
@@ -172,7 +187,8 @@
   }
 
   /* The hero photo fades into the page, so it has no hard edge.
-     Phones: fade up from the bottom, under the headline.
+     Phones: a short fade at the foot of the photo, where the headline
+     starts below it. Nothing is laid over the people in it.
      Wide screens: fade in from the text side. */
   .hero-fade {
     position: absolute;
@@ -181,8 +197,7 @@
     background: linear-gradient(
       0deg,
       var(--color-room) 0%,
-      rgb(3 1 1 / 0.62) 24%,
-      rgb(3 1 1 / 0) 55%
+      rgb(3 1 1 / 0) 16%
     );
   }
 
@@ -197,18 +212,6 @@
         ),
         linear-gradient(0deg, var(--color-room) 0%, rgb(3 1 1 / 0) 18%);
     }
-  }
-
-  .caption {
-    position: absolute;
-    left: 0.875rem;
-    bottom: 0.875rem;
-    padding: 0.5rem 0.625rem;
-    border-radius: 2px;
-    background: rgb(3 1 1 / 0.78);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1;
   }
 
   .skip-link {
@@ -266,7 +269,8 @@
     border-top: 1px solid var(--color-curtain);
   }
 
-  .menu-panel a {
+  .menu-panel a,
+  .menu-panel span {
     display: block;
     padding: 1rem 0;
     font-size: 1.25rem;
@@ -274,35 +278,9 @@
     line-height: 1.2;
   }
 
-  /* Questions: a plain <details> list. Works with JavaScript off. */
-  .question summary {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: 1.25rem 0;
-    cursor: pointer;
-    list-style: none;
-    font-size: 1.25rem;
-    font-weight: 650;
-    line-height: 1.3;
-  }
-
-  .question summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .question summary::after {
-    content: "+";
-    flex: none;
-    color: var(--color-gold);
-    font-weight: 400;
-    font-size: 1.5rem;
-    line-height: 1;
-  }
-
-  .question[open] summary::after {
-    content: "\2212";
+  /* The page you are on: a dimmed label, not a link. */
+  .menu-panel [aria-current="page"] {
+    color: var(--color-shade);
   }
 }
 
@@ -414,11 +392,6 @@
     clip-path: inset(
       0 calc((1 - var(--p, 1)) * 55.6%) 0 calc((1 - var(--p, 1)) * 42.6%)
     );
-  }
-
-  /* The photo's label waits until the photo has opened past it. */
-  .studio-reveal .studio-photo > .caption {
-    opacity: clamp(0, calc((var(--p, 1) - 0.94) * 17), 1);
   }
 
   /* Someone moving through the page by keyboard gets it open at once. */
