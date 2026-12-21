@@ -91,9 +91,10 @@ export const site = {
   /**
    * His answers of Dec 8: cash and Zelle, cash preferred. It says what he
    * takes and nothing about what he doesn't. Open: whether he also takes
-   * Cash App.
+   * Cash App. Its "I" keeps to the next word (\u00a0), so the price note on
+   * the Book page never ends a line on it.
    */
-  payment: "I take cash or Zelle and prefer cash.",
+  payment: "I\u00a0take cash or Zelle and prefer cash.",
 };
 
 /**
