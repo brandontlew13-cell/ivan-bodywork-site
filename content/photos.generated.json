@@ -1,6 +1,6 @@
 {
   "lakefront": {
-    "alt": "Ivan works on a client's neck on a massage table by the lake, with the Chicago skyline behind them.",
+    "alt": "Ivan works on a client’s neck on a massage table by the lake, with the Chicago skyline behind them.",
     "width": 1024,
     "height": 1280,
     "fallback": "/img/lakefront-1024.jpg",
@@ -58,7 +58,7 @@
     ]
   },
   "hands": {
-    "alt": "Ivan's fingers pressing into a client's open palm.",
+    "alt": "Ivan’s fingers pressing into a client’s open palm.",
     "width": 853,
     "height": 1280,
     "fallback": "/img/hands-853.jpg",
@@ -84,7 +84,7 @@
     ]
   },
   "forearm": {
-    "alt": "Ivan uses his forearm on a client's upper back.",
+    "alt": "Ivan uses his forearm on a client’s upper back.",
     "width": 1440,
     "height": 2523,
     "fallback": "/img/forearm-1080.jpg",
@@ -116,32 +116,32 @@
     ]
   },
   "stretch": {
-    "alt": "Ivan stretches a client's leg on the massage table.",
+    "alt": "Ivan stretches a client’s leg on the massage table.",
     "width": 1206,
-    "height": 1897,
+    "height": 878,
     "fallback": "/img/stretch-1080.jpg",
     "variants": [
       {
         "width": 480,
-        "height": 755,
+        "height": 349,
         "avif": "/img/stretch-480.avif",
         "webp": "/img/stretch-480.webp"
       },
       {
         "width": 768,
-        "height": 1208,
+        "height": 559,
         "avif": "/img/stretch-768.avif",
         "webp": "/img/stretch-768.webp"
       },
       {
         "width": 1080,
-        "height": 1699,
+        "height": 786,
         "avif": "/img/stretch-1080.avif",
         "webp": "/img/stretch-1080.webp"
       },
       {
         "width": 1206,
-        "height": 1897,
+        "height": 878,
         "avif": "/img/stretch-1206.avif",
         "webp": "/img/stretch-1206.webp"
       }
@@ -150,18 +150,18 @@
   "portrait": {
     "alt": "Ivan in a black tank top, outdoors on the beach.",
     "width": 554,
-    "height": 801,
+    "height": 572,
     "fallback": "/img/portrait-554.jpg",
     "variants": [
       {
         "width": 480,
-        "height": 694,
+        "height": 496,
         "avif": "/img/portrait-480.avif",
         "webp": "/img/portrait-480.webp"
       },
       {
         "width": 554,
-        "height": 801,
+        "height": 572,
         "avif": "/img/portrait-554.avif",
         "webp": "/img/portrait-554.webp"
       }

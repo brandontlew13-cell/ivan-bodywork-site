@@ -3,7 +3,11 @@ import type { ReactNode } from "react";
 import { labels, site } from "@/content/site";
 import { phoneLinks } from "@/lib/contact";
 
-/** The orange Book button. The only orange control on the site. */
+/**
+ * The orange Book button, for the few places in a page where a visitor has
+ * just read the price or reached the end. The header and the phone dock carry
+ * the same button everywhere, so most sections don't need one.
+ */
 export function BookLink({ className = "" }: { className?: string }) {
   return (
     <Link href={site.bookingPath} className={`btn btn-light ${className}`}>
@@ -39,13 +43,17 @@ export function TextLink({ className = "" }: { className?: string }) {
   );
 }
 
-/** The two ways to reach Ivan, a text and Instagram, with his texts-only rule. */
+/**
+ * The two ways to reach Ivan, a text and Instagram, with his texts-only rule.
+ * Below 640px the buttons grow to fill their row, so on a phone too narrow
+ * for both they stack at one width.
+ */
 export function MessageActions({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
       <div className="flex flex-wrap gap-3">
-        <TextLink />
-        <InstagramLink />
+        <TextLink className="max-sm:grow" />
+        <InstagramLink className="max-sm:grow" />
       </div>
       {phoneLinks ? (
         <p className="mt-3 text-[0.9375rem] text-shade">{site.phoneNote}</p>

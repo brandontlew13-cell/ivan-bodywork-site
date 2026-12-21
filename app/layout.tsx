@@ -1,10 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { BookDock } from "@/components/BookDock";
 import { Motion } from "@/components/Motion";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
 import { labels, site } from "@/content/site";
 import "./globals.css";
 
@@ -28,6 +25,9 @@ const archivo = localFont({
 export const metadata: Metadata = {
   title: site.title,
   description: site.description,
+  // He takes texts only. Without this an iPhone turns any number it finds in
+  // the text of a page into a link that calls it.
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -50,10 +50,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main" className="skip-link">
           {labels.skip}
         </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
-        <BookDock />
+        {/* The header, the footer and the phone dock come with each page,
+            from components/SiteShell.tsx. */}
+        {children}
         <Motion />
       </body>
     </html>
