@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The browser probes: CommonJS Node scripts run against a served build.
+    "checks/**",
   ]),
 ]);
 
