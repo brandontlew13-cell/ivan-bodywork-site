@@ -1,0 +1,10 @@
+# The build with the booking calendar, served on port 4712, in Chromium.
+check-4712 chromium check.cjs http://localhost:4712
+check2-4712 chromium check2.cjs http://localhost:4712
+tab-chromium-4712 chromium tabprobe.cjs http://localhost:4712
+anchor-chromium-4712 chromium anchorprobe.cjs http://localhost:4712
+menu-chromium-4712 chromium menuprobe.cjs http://localhost:4712
+menutab-chromium-4712 chromium menutab.cjs http://localhost:4712
+clickclose-chromium-4712 chromium clickclose.cjs http://localhost:4712
+sizes-chromium-4712 chromium sizescheck.cjs http://localhost:4712
+lonei-chromium-4712 chromium lonei.cjs http://localhost:4712

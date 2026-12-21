@@ -1,0 +1,9 @@
+# The build with the booking calendar, served on port 4712, in WebKit.
+# check.cjs and check2.cjs run in Chromium only, so they are in the Chromium lanes.
+tab-webkit-4712 webkit tabprobe.cjs http://localhost:4712
+anchor-webkit-4712 webkit anchorprobe.cjs http://localhost:4712
+menu-webkit-4712 webkit menuprobe.cjs http://localhost:4712
+menutab-webkit-4712 webkit menutab.cjs http://localhost:4712
+clickclose-webkit-4712 webkit clickclose.cjs http://localhost:4712
+sizes-webkit-4712 webkit sizescheck.cjs http://localhost:4712
+lonei-webkit-4712 webkit lonei.cjs http://localhost:4712

@@ -1,0 +1,10 @@
+# The build without the booking calendar (checks/build_nocal.sh), served on port 4713, in Chromium.
+check-4713 chromium check.cjs http://localhost:4713
+check2-4713 chromium check2.cjs http://localhost:4713
+tab-chromium-4713 chromium tabprobe.cjs http://localhost:4713
+anchor-chromium-4713 chromium anchorprobe.cjs http://localhost:4713
+menu-chromium-4713 chromium menuprobe.cjs http://localhost:4713
+menutab-chromium-4713 chromium menutab.cjs http://localhost:4713
+clickclose-chromium-4713 chromium clickclose.cjs http://localhost:4713
+sizes-chromium-4713 chromium sizescheck.cjs http://localhost:4713
+lonei-chromium-4713 chromium lonei.cjs http://localhost:4713

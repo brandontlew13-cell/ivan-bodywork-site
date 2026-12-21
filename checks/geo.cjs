@@ -1,5 +1,5 @@
 // Geometry probe for the wide lens. Localhost only. Read only.
-// Usage: NODE_PATH=<shots-tool>/node_modules ENGINE=chromium|webkit node geo.cjs <baseUrl> <what>
+// Usage: ENGINE=chromium|webkit node geo.cjs <baseUrl> <what>
 const ENGINE = process.env.ENGINE || "chromium";
 const engine = require("playwright")[ENGINE];
 const [base, what] = process.argv.slice(2);
