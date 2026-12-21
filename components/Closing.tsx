@@ -29,7 +29,7 @@ export function Closing() {
         <figure className="max-w-md md:col-span-4 md:max-w-none lg:col-start-9">
           <Photo
             id="hands"
-            sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 28vw, (min-width: 30rem) 28rem, 100vw"
+            sizes="(min-width: 84rem) 26.125rem, (min-width: 64rem) calc(37.33vw - 5.23rem), (min-width: 48rem) 28vw, (min-width: 30rem) 28rem, 100vw"
             frameClassName="drift-frame block w-full"
             className="aspect-square w-full object-cover"
             focus="50% 100%"

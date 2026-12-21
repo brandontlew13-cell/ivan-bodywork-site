@@ -54,7 +54,7 @@ export default function AboutPage() {
           <figure className="lg:col-span-3">
             <Photo
               id="portrait"
-              sizes="(min-width: 64rem) 17.5rem, (min-width: 40rem) 10rem, 7rem"
+              sizes="(min-width: 84rem) 16.625rem, (min-width: 64rem) calc(25vw - 4.375rem), (min-width: 40rem) 10rem, 7rem"
               frameClassName="block w-full"
               className="w-full object-cover"
             />

@@ -124,7 +124,7 @@ export default function HomePage() {
           <figure className="max-w-md md:col-span-5 md:max-w-none lg:col-span-4">
             <Photo
               id="forearm"
-              sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 36vw, (min-width: 30rem) 28rem, 100vw"
+              sizes="(min-width: 84rem) 26.125rem, (min-width: 64rem) calc(37.33vw - 5.23rem), (min-width: 48rem) 36vw, (min-width: 30rem) 28rem, 100vw"
               frameClassName="drift-frame block w-full"
               className="aspect-[2/3] w-full object-cover"
               focus="50% 16%"
